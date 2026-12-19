@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vrai ou Piège · Neurologie — Dr. Chams</title>
+  <style>
+    /* =========================================================================
+       PALETTE CLINIQUE DR. CHAMS & MEDSPACEDZ — CLAIRE, SOBRE, MOBILE-FIRST
+       ========================================================================= */
+    :root {
+      --bg-page: #F4F7FA;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EDF3F8;
+      --border: #DCE4EC;
+      --border-strong: #C2D0DE;
+      --navy: #164773;
+      --navy-dark: #0F3456;
+      --teal: #0D7A7E;
+      --teal-bg: #EAF5F5;
+      --text-main: #132232;
+      --text-sec: #52667A;
+      --green: #2E8540;
+      --green-bg: #EAF5EC;
+      --green-border: #B7DFC0;
+      --red: #D32F2F;
+      --red-bg: #FDECEC;
+      --red-border: #F5BABA;
+      --amber: #C87600;
+      --amber-bg: #FFF6E5;
+      --amber-border: #F2D299;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --shadow-card: 0 2px 10px rgba(22, 71, 115, 0.06), 0 1px 2px rgba(22, 71, 115, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       SHELL MOBILE CENTRÉ (max-width: 540px)
+       ========================================================================= */
+    .app-shell {
+      max-width: 540px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-page);
+      position: relative;
+    }
+
+    /* =========================================================================
+       EN-TÊTE STICKY MINIMALISTE
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--teal);
+      margin-top: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .mastery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .btn-filter {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .btn-filter:hover { background: var(--bg-soft); border-color: var(--navy); }
+    .btn-filter.active-filter {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       BARRE DE MODES RAPIDES (SCROLL HORIZONTAL)
+       ========================================================================= */
+    .mode-strip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 16px 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mode-strip::-webkit-scrollbar { display: none; }
+
+    .mode-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sec);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mode-pill:hover { border-color: var(--teal); color: var(--navy); }
+    .mode-pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+    .mode-pill.shuffle-on {
+      background: var(--teal-bg);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--bg-soft);
+      color: var(--navy);
+    }
+    .mode-pill.active .count-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+    .count-badge.warn {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+    .mode-pill.active .count-badge.warn {
+      background: var(--red);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .count-badge.amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+    .mode-pill.active .count-badge.amber {
+      background: var(--amber);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    /* =========================================================================
+       BARRE DE PROGRESSION FINE + SÉRIE
+       ========================================================================= */
+    .progress-wrap {
+      padding: 8px 16px 6px;
+    }
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sec);
+      margin-bottom: 6px;
+    }
+    .streak-label {
+      color: var(--teal);
+      font-weight: 800;
+    }
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.22s ease;
+    }
+
+    /* =========================================================================
+       ZONE CENTRALE DE LA CARTE (SWIPE & LECTURE)
+       ========================================================================= */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 16px 14px;
+      position: relative;
+    }
+
+    .card-container {
+      position: relative;
+      width: 100%;
+    }
+
+    .statement-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease, box-shadow 0.16s ease;
+      touch-action: pan-y;
+      user-select: none;
+      position: relative;
+    }
+    .statement-card.dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+    .statement-card.swipe-left {
+      border-color: var(--red);
+      box-shadow: 0 4px 18px rgba(211, 47, 47, 0.14);
+    }
+    .statement-card.swipe-right {
+      border-color: var(--green);
+      box-shadow: 0 4px 18px rgba(46, 133, 64, 0.14);
+    }
+    .statement-card.answered-correct {
+      border-color: var(--green-border);
+    }
+    .statement-card.answered-wrong {
+      border-color: var(--red-border);
+    }
+
+    /* Indicateur directionnel de swipe */
+    .swipe-stamp {
+      position: absolute;
+      top: 14px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.1s ease;
+    }
+    .swipe-stamp.left {
+      right: 14px;
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1.5px solid var(--red);
+    }
+    .swipe-stamp.right {
+      left: 14px;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1.5px solid var(--green);
+    }
+
+    /* Barre de statut post-réponse */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .status-bar.ok {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+    .status-bar.ko {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+    .status-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .review-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .card-body {
+      padding: 16px 18px 20px;
+    }
+    .statement-card.is-answered .card-body {
+      cursor: pointer;
+    }
+
+    /* Ligne supérieure de la carte : cours + page + favori */
+    .card-meta-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .course-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .page-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--teal-bg);
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .btn-bookmark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sec);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .btn-bookmark:hover { border-color: var(--amber); color: var(--amber); }
+    .btn-bookmark.active {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    /* Énoncé clinique principal */
+    .statement-text {
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-main);
+      margin: 6px 0 8px;
+      letter-spacing: -0.01em;
+    }
+    @media (max-width: 400px) {
+      .statement-text { font-size: 17.5px; }
+    }
+
+    .swipe-hint {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--text-sec);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+
+    /* Panneau d'explication intégré */
+    .explanation-box {
+      margin-top: 16px;
+      padding: 13px 14px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border-left: 3.5px solid var(--teal);
+      animation: fadeSlide 0.18s ease-out;
+    }
+    .explanation-box.is-wrong {
+      background: var(--red-bg);
+      border-left-color: var(--red);
+    }
+    .explanation-box.is-correct {
+      background: var(--green-bg);
+      border-left-color: var(--green);
+    }
+    .expl-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .explanation-box.is-wrong .expl-title { color: var(--red); }
+    .explanation-box.is-correct .expl-title { color: var(--green); }
+
+    .expl-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-main);
+      margin: 0;
+    }
+    .tap-next-hint {
+      margin-top: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sec);
+      text-align: right;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       CARTE DE FIN DE SÉRIE & ÉTAT VIDE
+       ========================================================================= */
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+    .summary-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 6px;
+    }
+    .summary-sub {
+      font-size: 13px;
+      color: var(--text-sec);
+      margin: 0 0 18px;
+    }
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 8px;
+    }
+    .stat-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+    .stat-val.green { color: var(--green); }
+    .stat-val.red { color: var(--red); }
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sec);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* =========================================================================
+       ZONE D'ACTION BASSE (STICKY, POUCES)
+       ========================================================================= */
+    .action-footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 25;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-choice {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 54px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.14s ease, color 0.14s ease;
+      background: var(--bg-card);
+    }
+    .btn-choice:active { transform: scale(0.98); }
+
+    .btn-piege {
+      border: 2px solid var(--red);
+      color: var(--red);
+    }
+    .btn-piege:hover, .btn-piege:active {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    .btn-vrai {
+      border: 2px solid var(--green);
+      color: var(--green);
+    }
+    .btn-vrai:hover, .btn-vrai:active {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+
+    .btn-next {
+      width: 100%;
+      height: 54px;
+      border-radius: 10px;
+      border: none;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.08s ease;
+    }
+    .btn-next:hover { background: var(--navy-dark); }
+    .btn-next:active { transform: scale(0.99); }
+
+    .btn-secondary {
+      width: 100%;
+      height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--bg-soft); }
+
+    .btn-danger-outline {
+      width: 100%;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--red-border);
+      background: var(--red-bg);
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .btn-danger-outline:hover { background: var(--red); color: #FFFFFF; }
+
+    .kbd-hint {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-sec);
+      margin-top: 7px;
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .kbd-hint { display: none; }
+    }
+
+    /* =========================================================================
+       TIROIR / BOTTOM-SHEET DES 26 COURS
+       ========================================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(19, 34, 50, 0.45);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .drawer-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 84dvh;
+      background: var(--bg-card);
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -6px 24px rgba(19, 34, 50, 0.18);
+    }
+    .drawer-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .drawer-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .btn-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .course-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.12s ease;
+    }
+    .course-item:hover { border-color: var(--teal); background: var(--bg-soft); }
+    .course-item.selected {
+      border-color: var(--navy);
+      background: var(--bg-soft);
+    }
+    .ci-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .ci-meta {
+      font-size: 11px;
+      color: var(--text-sec);
+      margin-top: 2px;
+    }
+    .ci-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .ci-prog {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--navy);
+    }
+    .ci-prog.done {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .drawer-footer {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .reset-confirm {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      font-size: 12.5px;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .reset-confirm-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-mini {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+    .btn-mini.red {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- =====================================================================
+         EN-TÊTE STICKY MINIMALISTE
+         ===================================================================== -->
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <div class="brand-title">Vrai ou Piège</div>
+          <div class="brand-sub">Neurologie &middot; Dr. Chams (26 cours &middot; 2 501 QCM)</div>
+        </div>
+        <div class="header-controls">
+          <span class="mastery-pill" id="mastery-pill" title="Cartes maîtrisées">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="mastered-count">0</span>/91
+          </span>
+          <button class="btn-filter" id="btn-open-drawer" onclick="openCourseDrawer()" aria-label="Filtrer par cours">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <span id="filter-btn-label">Cours</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         MODES RAPIDES (SCROLLABLE)
+         ===================================================================== -->
+    <div class="mode-strip" role="tablist">
+      <button class="mode-pill active" id="mode-all" onclick="setMode('all')">
+        Tous <span class="count-badge">91</span>
+      </button>
+      <button class="mode-pill" id="mode-top" onclick="setMode('top')">
+        Top Rendement <span class="count-badge" id="count-top">50</span>
+      </button>
+      <button class="mode-pill" id="mode-review" onclick="setMode('review')">
+        À revoir <span class="count-badge" id="count-review">0</span>
+      </button>
+      <button class="mode-pill" id="mode-fav" onclick="setMode('fav')">
+        Favoris <span class="count-badge" id="count-fav">0</span>
+      </button>
+      <button class="mode-pill" id="btn-shuffle" onclick="toggleShuffle()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        Mélanger
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         BARRE DE PROGRESSION & SÉRIE
+         ===================================================================== -->
+    <div class="progress-wrap" id="progress-wrap">
+      <div class="progress-meta">
+        <span id="deck-pos-label">1 / 91</span>
+        <span class="streak-label" id="streak-label">Série : 0</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         SCÈNE CENTRALE (CARTE / FIN DE SÉRIE / ÉTAT VIDE)
+         ===================================================================== -->
+    <main class="stage">
+      <!-- CARTE PRINCIPALE -->
+      <div class="card-container" id="card-container">
+        <article class="statement-card" id="statement-card">
+          <div class="swipe-stamp left" id="stamp-left">PIÈGE</div>
+          <div class="swipe-stamp right" id="stamp-right">VRAI</div>
+
+          <!-- Barre de statut post-réponse -->
+          <div class="status-bar hidden" id="status-bar">
+            <div class="status-bar-left" id="status-bar-left"></div>
+            <span class="review-tag hidden" id="review-tag"></span>
+          </div>
+
+          <!-- Corps de la carte -->
+          <div class="card-body" id="card-body">
+            <div class="card-meta-row">
+              <div class="meta-pills">
+                <span class="course-pill" id="card-course-pill"></span>
+                <span class="page-pill" id="card-page-pill"></span>
+              </div>
+              <button class="btn-bookmark" id="btn-bookmark" onclick="toggleBookmark(event)" aria-label="Ajouter aux favoris" title="Ajouter aux favoris">
+                <svg id="bookmark-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </button>
+            </div>
+
+            <div class="statement-text" id="statement-text"></div>
+
+            <div class="swipe-hint" id="swipe-hint">
+              <span>&larr; Glisser à gauche : PIÈGE</span>
+              <span>Glisser à droite : VRAI &rarr;</span>
+            </div>
+
+            <!-- Explication & Réflexe QCM -->
+            <div class="explanation-box hidden" id="explanation-box">
+              <div class="expl-title">Explication &amp; Réflexe QCM</div>
+              <p class="expl-text" id="explanation-text"></p>
+              <div class="tap-next-hint">Touchez la carte pour passer à la suivante &rarr;</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- ÉTAT VIDE (ex. À revoir = 0 ou Favoris = 0) -->
+      <div class="summary-card hidden" id="empty-card">
+        <h2 class="summary-title" id="empty-title">Aucune carte dans cette liste</h2>
+        <p class="summary-sub" id="empty-sub"></p>
+        <button class="btn-next" onclick="setMode('all')">Revenir à tous les cours (91)</button>
+      </div>
+
+      <!-- RÉSUMÉ DE FIN DE SÉRIE -->
+      <div class="summary-card hidden" id="summary-card">
+        <h2 class="summary-title">Série terminée</h2>
+        <p class="summary-sub" id="summary-sub"></p>
+        <div class="summary-stats">
+          <div class="stat-box">
+            <div class="stat-val" id="sum-acc">0 %</div>
+            <div class="stat-lbl">Précision</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val green" id="sum-ok">0</div>
+            <div class="stat-lbl">Justes</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val red" id="sum-ko">0</div>
+            <div class="stat-lbl">Erreurs</div>
+          </div>
+        </div>
+        <div class="summary-actions">
+          <button class="btn-next hidden" id="btn-sum-review" onclick="startSessionErrors()">Revoir uniquement mes erreurs</button>
+          <button class="btn-secondary" onclick="restartCurrentDeck()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Recommencer cette série
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         ZONE D'ACTION STICKY (POUCES)
+         ===================================================================== -->
+    <footer class="action-footer" id="action-footer">
+      <div class="choice-grid" id="choice-grid">
+        <button class="btn-choice btn-piege" onclick="submitAnswer(false)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          PIÈGE (Faux)
+        </button>
+        <button class="btn-choice btn-vrai" onclick="submitAnswer(true)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          VRAI
+        </button>
+      </div>
+
+      <button class="btn-next hidden" id="btn-next" onclick="nextCard()">
+        Question suivante
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+
+      <div class="kbd-hint">Raccourcis clavier : &larr; / F = PIÈGE &middot; &rarr; / V = VRAI &middot; Espace / Entrée = Suivant</div>
+    </footer>
+  </div>
+
+  <!-- =======================================================================
+       TIROIR DES 26 COURS (BOTTOM SHEET)
+       ======================================================================= -->
+  <div class="drawer-backdrop hidden" id="course-drawer" onclick="if(event.target===this) closeCourseDrawer()">
+    <div class="drawer-sheet" role="dialog" aria-modal="true" aria-label="Filtrer par cours">
+      <div class="drawer-header">
+        <div class="drawer-title">Filtrer par cours (26 cours &middot; triés par QCM)</div>
+        <button class="btn-close" onclick="closeCourseDrawer()" aria-label="Fermer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-list" id="drawer-list"></div>
+      <div class="drawer-footer">
+        <button class="btn-danger-outline" id="btn-reset-trigger" onclick="showResetConfirm()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          Réinitialiser la progression
+        </button>
+        <div class="reset-confirm hidden" id="reset-confirm">
+          <span>Effacer toute la progression enregistrée ?</span>
+          <div class="reset-confirm-btns">
+            <button class="btn-mini" onclick="hideResetConfirm()">Annuler</button>
+            <button class="btn-mini red" onclick="confirmResetProgress()">Confirmer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       DATASET COMPLET — 91 AFFIRMATIONS VÉRIFIÉES (26 COURS · 2 501 QCM)
+       ========================================================================= */
+    const CARDS = [
+      { id: 1, courseNum: 1, course: "Syndromes Topographiques", qcm: 228, page: "p. 4", topYield: true, statement: "Le syndrome de Wallenberg (occlusion de la PICA) comporte un syndrome pyramidal au premier plan.", isTrue: false, explanation: "Les pyramides bulbaires sont épargnées (pas de syndrome pyramidal au 1er plan). Il associe syndrome cérébelleux, V, CBH, IX-X et vestibulaire homolatéraux + hémianesthésie thermo-algique controlatérale épargnant la face." },
+      { id: 2, courseNum: 1, course: "Syndromes Topographiques", qcm: 228, page: "p. 4", topYield: true, statement: "Une hémianopsie latérale homonyme (HLH) gauche traduit une lésion rétro-chiasmatique droite.", isTrue: true, explanation: "Lésion de la bandelette optique, des radiations optiques ou de l'ACP droites. Une lésion du chiasma optique donne une hémianopsie bitemporale." },
+      { id: 3, courseNum: 1, course: "Syndromes Topographiques", qcm: 228, page: "p. 5", topYield: true, statement: "Le syndrome de la queue de cheval s'accompagne d'un signe de Babinski et d'une hyperréflexie des membres inférieurs.", isTrue: false, explanation: "C'est un syndrome périphérique (racines sous L1-L2) : paralysie flasque, aréflexie rotulienne et achilléenne, anesthésie en selle et troubles sphinctériens. Jamais de Babinski ni de spasticité." },
+      { id: 4, courseNum: 1, course: "Syndromes Topographiques", qcm: 228, page: "p. 4", topYield: true, statement: "Dans le syndrome de Brown-Séquard, le déficit pyramidal et proprioceptif est homolatéral à la lésion, tandis que l'anesthésie thermo-algique est controlatérale.", isTrue: true, explanation: "Hémisection médullaire : les voies pyramidale et cordonale postérieure sont déjà croisées (homolatérales), alors que le faisceau spino-thalamique croise à chaque étage (controlatéral)." },
+      { id: 5, courseNum: 1, course: "Syndromes Topographiques", qcm: 228, page: "p. 4", topYield: true, statement: "L'ataxie du syndrome cérébelleux est nettement aggravée par la fermeture des yeux (signe de Romberg positif).", isTrue: false, explanation: "L'ataxie cérébelleuse n'est PAS aggravée à l'occlusion des yeux (pas de Romberg). Le signe de Romberg appartient au syndrome cordonal postérieur (ataxie proprioceptive)." },
+      { id: 6, courseNum: 1, course: "Syndromes Topographiques", qcm: 228, page: "p. 3", topYield: true, statement: "À l'épreuve de Mingazzini, le syndrome pyramidal entraîne un déficit proximal des membres inférieurs.", isTrue: false, explanation: "Le déficit est distal à l'épreuve de Mingazzini (prédomine sur les fléchisseurs aux MI et sur les extenseurs/supinateurs aux MS)." },
+
+      { id: 7, courseNum: 2, course: "Myasthénie Auto-Immune", qcm: 129, page: "p. 7", topYield: true, statement: "Dans la myasthénie auto-immune, les réflexes ostéotendineux (ROT) sont abolis et il existe une mydriase aréactive.", isTrue: false, explanation: "Les ROT et les pupilles (RPM) sont toujours normaux. La myasthénie atteint exclusivement les muscles striés squelettiques, jamais les muscles lisses ni le système nerveux autonome." },
+      { id: 8, courseNum: 2, course: "Myasthénie Auto-Immune", qcm: 129, page: "p. 7", topYield: true, statement: "L'épreuve de Mary Walker améliore transitoirement le ptosis myasthénique.", isTrue: false, explanation: "C'est l'inverse : à la levée du garrot, l'épreuve de Mary Walker provoque ou aggrave le ptosis. C'est le test au glaçon (4 min) qui l'améliore en inhibant l'acétylcholinestérase." },
+      { id: 9, courseNum: 2, course: "Myasthénie Auto-Immune", qcm: 129, page: "p. 8", topYield: true, statement: "À l'ENMG de la myasthénie, la stimulation nerveuse répétitive à basse fréquence (3 Hz) montre un décrément supérieur à 10 %.", isTrue: true, explanation: "Signature d'un bloc neuromusculaire post-synaptique (entre la 1re et la 5e réponse). Le Lambert-Eaton (pré-synaptique) donne au contraire un incrément > 100 % à haute fréquence." },
+      { id: 10, courseNum: 2, course: "Myasthénie Auto-Immune", qcm: 129, page: "p. 8", topYield: true, statement: "Le dosage des anticorps anti-RACh dans le LCR permet d'affirmer le diagnostic de myasthénie.", isTrue: false, explanation: "Les anticorps anti-RACh (et anti-MuSK) se dosent uniquement dans le SÉRUM, jamais dans le LCR. La ponction lombaire n'a aucune indication diagnostique dans la myasthénie." },
+      { id: 11, courseNum: 2, course: "Myasthénie Auto-Immune", qcm: 129, page: "p. 10", topYield: true, statement: "Les aminosides, les bêtabloquants et les benzodiazépines sont contre-indiqués dans la myasthénie, contrairement à l'atropine.", isTrue: true, explanation: "Aminosides, bêtabloquants, curarisants, magnésium IV et BZD aggravent le bloc neuromusculaire. L'atropine n'est pas contre-indiquée (elle est le traitement de la crise cholinergique)." },
+
+      { id: 12, courseNum: 3, course: "Épilepsie", qcm: 118, page: "p. 11", topYield: true, statement: "Au cours d'une crise tonico-clonique généralisée (Grand Mal), la perte d'urines survient classiquement en phase clonique.", isTrue: false, explanation: "La perte d'urines survient en phase résolutive (relâchement musculaire + obnubilation), suivie d'une confusion et d'une amnésie rétrograde (jamais antérograde)." },
+      { id: 13, courseNum: 3, course: "Épilepsie", qcm: 118, page: "p. 13", topYield: true, statement: "Chez la femme enceinte épileptique, il ne faut jamais interrompre le traitement antiépileptique ; la Lamotrigine et le Lévétiracétam sont préférés à la Dépakine.", isTrue: true, explanation: "On évite le Valproate (tératogène) sans jamais arrêter le traitement, en associant acide folique toute la grossesse et vitamine K le dernier mois uniquement." },
+      { id: 14, courseNum: 3, course: "Épilepsie", qcm: 118, page: "p. 12", topYield: true, statement: "La carbamazépine est un traitement de 1re intention dans l'épilepsie absence typique de l'enfant.", isTrue: false, explanation: "La carbamazépine et le phénobarbital ne sont PAS indiqués dans les absences typiques (3 Hz). Les molécules de choix sont Valproate, Éthosuximide et Lamotrigine." },
+      { id: 15, courseNum: 3, course: "Épilepsie", qcm: 118, page: "p. 12", topYield: true, statement: "Le syndrome de Lennox-Gastaut se caractérise à l'EEG par une hypsarythmie chez le nourrisson.", isTrue: false, explanation: "L'hypsarythmie est propre au syndrome de West (nourrisson 6–18 mois, spasmes en flexion). Le Lennox-Gastaut (enfant 2–6 ans) donne des pointes-ondes lentes diffuses (< 2,5 Hz)." },
+      { id: 16, courseNum: 3, course: "Épilepsie", qcm: 118, page: "p. 11", topYield: true, statement: "La crise Bravais-Jacksonienne résulte d'une décharge du cortex rolandique controlatéral, tandis que les crises focales complexes sont le plus souvent d'origine temporale.", isTrue: true, explanation: "Jamais homolatérale pour la Bravais-Jacksonienne, et jamais pariétale pour les crises focales complexes (automatismes, rupture de contact)." },
+
+      { id: 17, courseNum: 4, course: "Hypertension Intracrânienne", qcm: 111, page: "p. 14", topYield: true, statement: "La PaCO2 est un puissant vasoconstricteur cérébral participant à l'autorégulation de la PIC.", isTrue: false, explanation: "Piège classique : la PaCO2 est un puissant VASODILATATEUR cérébral. Toute hypercapnie dilate les vaisseaux cérébraux et aggrave l'HIC." },
+      { id: 18, courseNum: 4, course: "Hypertension Intracrânienne", qcm: 111, page: "p. 14", topYield: true, statement: "La paralysie du nerf abducteur (VI) dans l'HIC n'a pas de valeur localisatrice et s'explique par sa compression dans le canal de Dorello.", isTrue: true, explanation: "Il n'est ni le nerf le plus long (c'est le IV), ni comprimé sur le bord libre de la tente du cervelet (c'est le III)." },
+      { id: 19, courseNum: 4, course: "Hypertension Intracrânienne", qcm: 111, page: "p. 16", topYield: true, statement: "Dans une HIC décompensée avec œdème cérébral, il est recommandé de perfuser du sérum glucosé pour assurer l'apport énergétique cérébral.", isTrue: false, explanation: "Le sérum glucosé est un soluté hypotonique formellement proscrit car il aggrave l'œdème cérébral. On maintient la PAM (PPC = PAM - PIC), tête à 30°, et osmothérapie (SSH ou Mannitol)." },
+      { id: 20, courseNum: 4, course: "Hypertension Intracrânienne", qcm: 111, page: "p. 15", topYield: true, statement: "L'engagement temporal associe une mydriase unilatérale aréactive homolatérale à la lésion et une hémiparésie controlatérale.", isTrue: true, explanation: "Hernie de l'uncus temporal à travers l'incisure tentorielle comprimant le III homolatéral. La PL est formellement interdite avant TDM cérébrale." },
+      { id: 21, courseNum: 4, course: "Hypertension Intracrânienne", qcm: 111, page: "p. 15", topYield: true, statement: "Dans l'HIC idiopathique (bénigne), la ponction lombaire est formellement contre-indiquée.", isTrue: false, explanation: "Après imagerie cérébrale éliminant un processus expansif ou une thrombose veineuse, la PL est NON contre-indiquée : elle confirme la pression >= 25 cmH2O et fait partie du traitement (PL déplétives + Acétazolamide + perte de poids)." },
+
+      { id: 22, courseNum: 5, course: "Maladie de Parkinson", qcm: 107, page: "p. 17", topYield: true, statement: "La rigidité de la maladie de Parkinson est une hypertonie spastique élastique en lame de canif.", isTrue: false, explanation: "C'est une hypertonie PLASTIQUE en tuyau de plomb cédant en roue dentée, majorée par la manœuvre de Froment. La spasticité appartient au syndrome pyramidal." },
+      { id: 23, courseNum: 5, course: "Maladie de Parkinson", qcm: 107, page: "p. 17", topYield: true, statement: "Le tremblement parkinsonien est un tremblement de repos lent (4 à 6 Hz), asymétrique, disparaissant au mouvement volontaire et épargnant toujours le chef.", isTrue: true, explanation: "À distinguer du tremblement essentiel (d'attitude et d'action, rapide 6–12 Hz, symétrique, touchant le chef et la voix, sensible à l'alcool)." },
+      { id: 24, courseNum: 5, course: "Maladie de Parkinson", qcm: 107, page: "p. 17", topYield: true, statement: "Le tabagisme actif est le principal facteur de risque environnemental de la maladie de Parkinson.", isTrue: false, explanation: "Le facteur de risque majeur est l'exposition aux pesticides ; le tabagisme et la caféine exercent paradoxalement un effet protecteur." },
+      { id: 25, courseNum: 5, course: "Maladie de Parkinson", qcm: 107, page: "p. 18", topYield: true, statement: "Des chutes précoces et un syndrome bilatéral symétrique d'emblée sont des drapeaux rouges faisant remettre en cause une maladie de Parkinson idiopathique.", isTrue: true, explanation: "Ils orientent vers un parkinsonisme secondaire (neuroleptiques en 1re cause) ou atypique (PSP, AMS). La bradykinésie et le signe de Meyerson ne sont pas des drapeaux rouges." },
+
+      { id: 26, courseNum: 6, course: "Neuropathies & SGB", qcm: 105, page: "p. 22", topYield: true, statement: "Les corticoïdes intraveineux à forte dose sont le traitement spécifique de référence du syndrome de Guillain-Barré.", isTrue: false, explanation: "Les corticoïdes sont INEFFICACES dans le SGB. Seules les Immunoglobulines IV (0,4 g/kg/j × 5 j) et les plasmaphérèses sont validées." },
+      { id: 27, courseNum: 6, course: "Neuropathies & SGB", qcm: 105, page: "p. 21", topYield: true, statement: "Dans le syndrome de Guillain-Barré, les troubles sphinctériens sont absents et la phase d'extension dure toujours moins de 4 semaines.", isTrue: true, explanation: "Déficit moteur bilatéral symétrique ascendant avec aréflexie et dissociation albumino-cytologique au LCR (normale possible les 1re–2e semaines). Si > 8 semaines = PIDC." },
+      { id: 28, courseNum: 6, course: "Neuropathies & SGB", qcm: 105, page: "p. 21", topYield: true, statement: "La polyneuropathie diabétique classique débute typiquement aux extrémités des membres supérieurs.", isTrue: false, explanation: "C'est une polyneuropathie axonale longueur-dépendante débutant toujours aux extrémités distales des membres inférieurs (hypoesthésie en chaussettes, aréflexie achilléenne)." },
+      { id: 29, courseNum: 6, course: "Neuropathies & SGB", qcm: 105, page: "p. 20", topYield: true, statement: "À l'ENMG, une neuropathie démyélinisante associe baisse des vitesses de conduction, allongement des latences distales et blocs de conduction.", isTrue: true, explanation: "Une neuropathie axonale se caractérise à l'inverse par une baisse des amplitudes des potentiels avec des vitesses de conduction normales ou peu diminuées." },
+
+      { id: 30, courseNum: 7, course: "Céphalées & Algies Faciales", qcm: 104, page: "p. 23", topYield: true, statement: "Une céphalée aiguë brutale en coup de tonnerre doit faire évoquer en premier lieu une céphalée de tension.", isTrue: false, explanation: "Les céphalées de tension sont toujours CHRONIQUES. Toute céphalée aiguë en coup de tonnerre impose d'évoquer d'abord une hémorragie méningée (HSA)." },
+      { id: 31, courseNum: 7, course: "Céphalées & Algies Faciales", qcm: 104, page: "p. 24", topYield: true, statement: "Dans la névralgie essentielle du trijumeau, le réflexe cornéen est présent et le traitement médical de 1re intention est la carbamazépine.", isTrue: true, explanation: "Douleurs brèves (< 2 min) en éclair avec zone gâchette et examen neurologique normal. Un réflexe cornéen aboli ou un fond douloureux permanent oriente vers une forme symptomatique." },
+      { id: 32, courseNum: 7, course: "Céphalées & Algies Faciales", qcm: 104, page: "p. 24", topYield: true, statement: "La céphalée de Horton (AVF) et la maladie de Horton (artérite temporale) relèvent toutes deux d'une corticothérapie en urgence.", isTrue: false, explanation: "Ne jamais confondre : Céphalée de Horton = AVF (homme jeune, crises de 15 min à 3 h + signes végétatifs → triptans/O2, fond Vérapamil). Maladie/Artérite de Horton = sujet > 50 ans, risque de cécité → corticoïdes en urgence." },
+      { id: 33, courseNum: 7, course: "Céphalées & Algies Faciales", qcm: 104, page: "p. 23", topYield: true, statement: "Chez l'enfant, les crises de migraine sont souvent bilatérales, riches en signes digestifs et de durée plus courte que chez l'adulte.", isTrue: true, explanation: "Piège classique : la migraine de l'enfant n'est jamais plus longue que chez l'adulte, elle est plus courte et souvent non pulsatile." },
+
+      { id: 34, courseNum: 8, course: "Sclérose en Plaques", qcm: 102, page: "p. 28", topYield: true, statement: "Les interférons bêta sont prescrits pour traiter la poussée aiguë de SEP et dans les formes primaires progressives (SEP-PP).", isTrue: false, explanation: "La poussée se traite par bolus IV de Méthylprednisolone (3–5 j). Les interférons bêta sont un traitement de fond de 1re ligne de la SEP-RR uniquement (jamais en poussée ni en SEP-PP)." },
+      { id: 35, courseNum: 8, course: "Sclérose en Plaques", qcm: 102, page: "p. 27", topYield: true, statement: "L'ophtalmoplégie internucléaire (OIN) associe une paralysie de l'adduction ipsilatérale et un nystagmus de l'œil controlatéral, avec conservation de la convergence.", isTrue: true, explanation: "Liée à une plaque du faisceau longitudinal médial dans le tronc cérébral ; signe très évocateur de SEP." },
+      { id: 36, courseNum: 8, course: "Sclérose en Plaques", qcm: 102, page: "p. 25", topYield: true, statement: "La SEP peut se révéler par un steppage, des fasciculations ou un signe de Charles Bell par atteinte du nerf périphérique.", isTrue: false, explanation: "La SEP atteint exclusivement le SNC (jamais le SNP). Steppage, fasciculations, akinésie, crises d'épilepsie et Charles Bell sont absents ou non typiques de la SEP." },
+      { id: 37, courseNum: 8, course: "Sclérose en Plaques", qcm: 102, page: "p. 26", topYield: true, statement: "Le phénomène d'Uhthoff correspond à une aggravation transitoire des signes neurologiques de la SEP lors d'une élévation thermique.", isTrue: true, explanation: "Bains chauds, fièvre ou effort bloquent transitoirement la conduction des fibres démyélinisées (< 24 h) : la chaleur n'améliore jamais la SEP." },
+      { id: 38, courseNum: 8, course: "Sclérose en Plaques", qcm: 102, page: "p. 27", topYield: true, statement: "La ponction lombaire dans la SEP montre typiquement une dissociation albumino-cytologique et une hypoglycorachie.", isTrue: false, explanation: "On retrouve des bandes oligoclonales d'IgG (absentes du sérum, 75–95 %), une hyperprotéinorachie modérée < 1 g/L et < 50 lymphocytes/mm3 (jamais d'hypoglycorachie ni de dissociation)." },
+
+      { id: 39, courseNum: 9, course: "Tumeurs Cérébrales", qcm: 101, page: "p. 30", topYield: true, statement: "Devant un médulloblastome de l'enfant, une IRM cérébro-médullaire complète est obligatoire en raison du risque de métastases le long du névraxe via le LCR.", isTrue: true, explanation: "Tumeur embryonnaire maligne la plus fréquente de l'enfant (fosse postérieure, radiosensible) donnant des métastases par le LCR dans ~30 % des cas." },
+      { id: 40, courseNum: 9, course: "Tumeurs Cérébrales", qcm: 101, page: "p. 29", topYield: true, statement: "Les tumeurs de la fosse cérébrale postérieure exposent au risque d'engagement temporal.", isTrue: false, explanation: "Les tumeurs de la FCP (sous-tentorielles, 60 % chez l'enfant) provoquent une hydrocéphalie obstructive et un engagement AMYGDALIEN (foramen magnum), jamais un engagement temporal." },
+      { id: 41, courseNum: 9, course: "Tumeurs Cérébrales", qcm: 101, page: "p. 30", topYield: true, statement: "Les méningiomes sont des tumeurs bénignes extra-parenchymateuses plus fréquentes chez la femme qui refoulent le parenchyme sans l'envahir.", isTrue: true, explanation: "2e rang chez l'adulte après les gliomes, issus des cellules arachnoïdiennes (attachés à la dure-mère), volontiers épileptogènes." },
+      { id: 42, courseNum: 9, course: "Tumeurs Cérébrales", qcm: 101, page: "p. 30", topYield: true, statement: "L'astrocytome pilocytique kystique de l'enfant apparaît spontanément hyperdense au scanner cérébral.", isTrue: false, explanation: "Il est HYPODENSE au scanner (tumeur gliale bénigne grade I de la FCP). Les lésions spontanément hyperdenses sont les tumeurs hémorragiques, l'anévrisme géant et le méningiome calcifié." },
+
+      { id: 43, courseNum: 10, course: "Neuropathies Héréditaires", qcm: 98, page: "p. 33", topYield: true, statement: "Dans la maladie de Charcot-Marie-Tooth (CMT), l'examen de la sensibilité reste strictement normal.", isTrue: false, explanation: "Piège récurrent : la CMT est sensitivo-motrice et la sensibilité est ALTÉRÉE (hypoesthésie distale en chaussettes), avec mollets de coq (loges antéro-externes), pieds creux, steppage et aréflexie achilléenne." },
+      { id: 44, courseNum: 10, course: "Neuropathies Héréditaires", qcm: 98, page: "p. 32", topYield: true, statement: "La CMT1A est due à une duplication du gène PMP22, alors que la neuropathie tomaculaire (HNPP) résulte d'une délétion du même gène PMP22.", isTrue: true, explanation: "Toutes deux sont autosomiques dominantes. CMT1A est démyélinisante (VCM médian < 38 m/s) ; la HNPP donne des paralysies tronculaires focales aiguës après compression." },
+      { id: 45, courseNum: 10, course: "Neuropathies Héréditaires", qcm: 98, page: "p. 32", topYield: true, statement: "La CMTX (liée à l'X, mutation de la connexine 32) est plus précoce et plus sévère chez la femme.", isTrue: false, explanation: "Elle est plus sévère et plus précoce chez l'HOMME (avec ENMG démyélinisant chez l'homme et axonal chez la femme)." },
+
+      { id: 46, courseNum: 11, course: "AVC", qcm: 98, page: "p. 35", topYield: true, statement: "Un scanner cérébral sans injection normal réalisé 3 heures après le début d'un déficit focal élimine formellement un AVC ischémique.", isTrue: false, explanation: "La TDM sans injection est l'examen de 1re intention pour éliminer une HÉMORRAGIE, mais elle est souvent normale dans les 6 premières heures d'un AVC ischémique (d'où l'intérêt de l'IRM DWI)." },
+      { id: 47, courseNum: 11, course: "AVC", qcm: 98, page: "p. 36", topYield: true, statement: "Dans un AVC ischémique sans thrombolyse, on respecte la poussée tensionnelle tant que la PA reste inférieure à 220/120 mmHg.", isTrue: true, explanation: "Si une thrombolyse IV (<= 4h30) est envisagée, on traite au-delà de 185/110 mmHg par Nicardipine ou Labétalol, jamais par vasodilatateurs en urgence." },
+      { id: 48, courseNum: 11, course: "AVC", qcm: 98, page: "p. 36", topYield: true, statement: "Au cours d'un AVC hémorragique, les corticoïdes constituent le traitement anti-œdémateux de référence des 48 premières heures.", isTrue: false, explanation: "JAMAIS de corticoïdes (ni furosémide, aspirine ou HBPM) dans l'AVC hémorragique. On vise TA < 140/90 mmHg et l'anti-œdémateux des 48h est le Mannitol IV." },
+      { id: 49, courseNum: 11, course: "AVC", qcm: 98, page: "p. 35", topYield: true, statement: "Dans un infarctus sylvien total, la tête et les yeux sont déviés du côté controlatéral à la lésion cérébrale.", isTrue: false, explanation: "Le patient « regarde sa lésion » : la déviation tête/yeux est HOMOLATÉRALE à la lésion hémisphérique, alors que l'hémiplégie est controlatérale." },
+      { id: 50, courseNum: 11, course: "AVC", qcm: 98, page: "p. 36", topYield: true, statement: "Après un AVC ischémique sur fibrillation atriale (FA), la prévention secondaire repose sur les anticoagulants oraux et jamais sur l'aspirine à vie.", isTrue: true, explanation: "Anticoagulation orale (AVK ou AOD) indispensable en cas de FA. Les antiagrégants plaquettaires sont réservés à l'athérome." },
+
+      { id: 51, courseNum: 12, course: "Anatomie Fonctionnelle SNC", qcm: 96, page: "p. 38", topYield: false, statement: "Chez l'adulte, la moelle épinière se termine par le cône terminal en regard de la vertèbre L3.", isTrue: false, explanation: "Piège classique : le cône terminal se situe en regard de L1–L2 (jamais L3). En dessous ne cheminent que les racines de la queue de cheval." },
+      { id: 52, courseNum: 12, course: "Anatomie Fonctionnelle SNC", qcm: 96, page: "p. 38", topYield: false, statement: "L'artère cérébrale postérieure naît de la bifurcation vertébro-basilaire et l'artère méningée moyenne naît de la carotide externe.", isTrue: true, explanation: "Aucune des deux ne naît de la carotide interne (l'artère méningée moyenne est une branche de la maxillaire, issue de la carotide externe)." },
+      { id: 53, courseNum: 12, course: "Anatomie Fonctionnelle SNC", qcm: 96, page: "p. 38", topYield: false, statement: "Le pédoncule cérébelleux supérieur croise la ligne médiane au niveau de la protubérance.", isTrue: false, explanation: "Le pédoncule cérébelleux supérieur décusse dans le MÉSENCÉPHALE (jamais dans la protubérance)." },
+      { id: 54, courseNum: 12, course: "Anatomie Fonctionnelle SNC", qcm: 96, page: "p. 37", topYield: false, statement: "Les foramens interventriculaires de Monro relient chaque ventricule latéral au 3e ventricule (et non les deux ventricules latéraux entre eux).", isTrue: true, explanation: "Puis l'aqueduc de Sylvius relie le V3 au V4 (pas le trou de Magendie, qui fait communiquer le V4 avec les espaces sous-arachnoïdiens)." },
+
+      { id: 55, courseNum: 13, course: "Traumatismes Crâniens & Rachis", qcm: 92, page: "p. 39", topYield: false, statement: "Au scanner cérébral, l'hématome extradural (HED) forme un croissant de lune hyperdense franchissant les sutures crâniennes.", isTrue: false, explanation: "L'HED (artère méningée moyenne) forme une lentille BICONVEXE qui NE FRANCHIT JAMAIS les sutures. Le croissant de lune franchissant les sutures caractérise l'hématome sous-dural (veineux)." },
+      { id: 56, courseNum: 13, course: "Traumatismes Crâniens & Rachis", qcm: 92, page: "p. 41", topYield: false, statement: "La fracture du pendu (bi-pédiculaire de C2) survient par mécanisme d'hyperextension et non d'hyperflexion.", isTrue: true, explanation: "L'examen neurologique y est souvent normal. À l'opposé, la fracture en « Tear Drop » (C5, plongeon) est une hyperflexion + compression très instable." },
+      { id: 57, courseNum: 13, course: "Traumatismes Crâniens & Rachis", qcm: 92, page: "p. 41", topYield: false, statement: "La fracture de type III de l'odontoïde (corps de C2) impose un traitement chirurgical d'emblée.", isTrue: false, explanation: "Le type III (corps de C2) est stable et se traite de façon ORTHOPÉDIQUE. C'est le type II (col) qui expose à la pseudarthrose et nécessite la chirurgie." },
+      { id: 58, courseNum: 13, course: "Traumatismes Crâniens & Rachis", qcm: 92, page: "p. 39", topYield: false, statement: "Devant un traumatisé crânien grave (GCS <= 8), la stabilisation vitale (intubation, PAS >= 110 mmHg) et le collier cervical priment avant tout transfert au scanner.", isTrue: true, explanation: "Ne jamais envoyer un patient instable directement au scanner avant réanimation. Tout TC grave est un traumatisé cervical jusqu'à preuve du contraire." },
+
+      { id: 59, courseNum: 14, course: "Ataxies Cérébelleuses", qcm: 90, page: "p. 43", topYield: false, statement: "L'ataxie par déficit en vitamine E (AVED) est la seule ataxie cérébelleuse autosomique récessive potentiellement curable.", isTrue: true, explanation: "Mutation TTPA (8q13, fréquente en Afrique du Nord), tableau Friedreich-like + tremblement du chef, vitamine E effondrée : supplémentation à vie + dépistage de la fratrie." },
+      { id: 60, courseNum: 14, course: "Ataxies Cérébelleuses", qcm: 90, page: "p. 43", topYield: false, statement: "La maladie de Friedreich provoque constamment une atrophie cérébelleuse majeure à l'IRM cérébrale.", isTrue: false, explanation: "L'IRM cérébrale est souvent NORMALE dans le Friedreich (atrophie médullaire cervicale). Les causes majeures d'atrophie cérébelleuse sont l'alcool, la carence en B1, les paranéoplasiques et AOA1." },
+      { id: 61, courseNum: 14, course: "Ataxies Cérébelleuses", qcm: 90, page: "p. 42", topYield: false, statement: "Le dosage de la vitamine D fait partie du bilan biologique d'orientation systématique des ataxies cérébelleuses récessives.", isTrue: false, explanation: "Le bilan d'ACAR dose la vitamine E, le lipidogramme, les acanthocytes au frottis et l'alpha-fœtoprotéine (AFP) — jamais la vitamine D." },
+
+      { id: 62, courseNum: 15, course: "Hydrocéphalie", qcm: 84, page: "p. 44", topYield: false, statement: "Une sténose de l'aqueduc de Sylvius donne une hydrocéphalie triventriculaire (respectant le V4), traitée de choix par ventriculo-cisternostomie (VCS).", isTrue: true, explanation: "Le LCR s'accumule toujours en AMONT de l'obstacle. Une tumeur de la FCP ou du V4 donne une hydrocéphalie tétraventriculaire." },
+      { id: 63, courseNum: 15, course: "Hydrocéphalie", qcm: 84, page: "p. 45", topYield: false, statement: "L'hydrocéphalie chronique à pression normale de l'adulte (Hakim-Adams) associe un œdème papillaire au fond d'œil et une pression du LCR très élevée.", isTrue: false, explanation: "Pression du LCR normale et PAS d'œdème papillaire au FO. Triade : troubles de la marche + troubles cognitifs + incontinence urinaire ; la PL soustractive prédit la réponse à la dérivation." },
+      { id: 64, courseNum: 15, course: "Hydrocéphalie", qcm: 84, page: "p. 45", topYield: false, statement: "Au scanner cérébral, l'élargissement des sillons corticaux et des espaces sous-arachnoïdiens confirme une hydrocéphalie.", isTrue: false, explanation: "L'élargissement des sillons traduit une ATROPHIE cérébrale. L'hydrocéphalie donne un effacement des sillons, un indice d'Evans > 0,3 (pas > 0,1) et une résorption trans-épendymaire." },
+
+      { id: 65, courseNum: 16, course: "Craniosténoses Cérébrales", qcm: 79, page: "p. 46", topYield: false, statement: "La scaphocéphalie résulte de la fermeture prématurée de la suture sagittale, et la trigonocéphalie de la suture métopique.", isTrue: true, explanation: "La plagiocéphalie antérieure touche UNE seule suture coronale (asymétrique), et l'oxycéphalie (la plus fréquente en Afrique du Nord) est bicoronale + sagittale." },
+      { id: 66, courseNum: 16, course: "Craniosténoses Cérébrales", qcm: 79, page: "p. 47", topYield: false, statement: "L'échographie transfontanellaire (ETF) est l'examen de référence des craniosténoses et la chirurgie est habituellement différée après 2 ans.", isTrue: false, explanation: "L'examen de référence est la TDM cérébrale avec reconstruction 3D (+ radios du crâne). La chirurgie doit être précoce avant 1 an (idéalement entre 3 et 9 mois)." },
+
+      { id: 67, courseNum: 17, course: "Démence & Alzheimer", qcm: 76, page: "p. 48", topYield: false, statement: "Dans la maladie d'Alzheimer, les plaques amyloïdes sont intracellulaires et la dégénérescence neurofibrillaire (protéine Tau) est extracellulaire.", isTrue: false, explanation: "C'est exactement l'inverse : plaques amyloïdes (Aβ42) = EXTRACELLULAIRES ; dégénérescence neurofibrillaire (Tau hyperphosphorylée) = INTRACELLULAIRE." },
+      { id: 68, courseNum: 17, course: "Démence & Alzheimer", qcm: 76, page: "p. 48", topYield: false, statement: "L'allèle ε4 de l'apolipoprotéine E (ApoE ε4) est un facteur de risque génétique de la maladie d'Alzheimer, mais pas un marqueur diagnostique.", isTrue: true, explanation: "Les formes familiales (< 10 %) sont autosomiques dominantes (PS1, PS2, APP). L'ApoE ε4 n'est ni un outil diagnostique ni un facteur protecteur." },
+      { id: 69, courseNum: 17, course: "Démence & Alzheimer", qcm: 76, page: "p. 49", topYield: false, statement: "Dans la maladie de Huntington, le test génétique réalisé à la naissance est négatif tant que le patient reste asymptomatique.", isTrue: false, explanation: "La maladie est asymptomatique à la naissance, mais le test génétique (expansion de triplets CAG, chr 4, AD) est POSITIF dès la naissance." },
+
+      { id: 70, courseNum: 18, course: "Malformations de la COV", qcm: 74, page: "p. 51", topYield: false, statement: "L'impression basilaire est définie par un dépassement de la ligne de McGregor par l'odontoïde de plus de 3 mm.", isTrue: false, explanation: "Le seuil de McGregor est > 7 mm (jamais 3 mm !). Repères clés : Chamberlain > 5 mm, McGregor > 7 mm, Fishgold (face) > 10 mm ; pas la ligne de Twining." },
+      { id: 71, courseNum: 18, course: "Malformations de la COV", qcm: 74, page: "p. 51", topYield: false, statement: "La malformation de Chiari de type I est une malformation nerveuse congénitale diagnostiquée par IRM cérébro-médullaire et associée à une syringomyélie dans 50 à 75 % des cas.", isTrue: true, explanation: "Ectopie des amygdales cérébelleuses sous la ligne de McRae. Traitement chirurgical par décompression ostéo-durale postérieure (pas de corticoïdes à fortes doses)." },
+
+      { id: 72, courseNum: 19, course: "Hémorragie Méningée - HSA", qcm: 71, page: "p. 53", topYield: false, statement: "Le vasospasme cérébral compliquant une HSA anévrismale survient typiquement dès la 12e heure (H12).", isTrue: false, explanation: "Le vasospasme survient entre J3–J4 et J10–J14 (pic vers J7, jamais à H12). À H12, on redoute le resaignement et l'hydrocéphalie aiguë (→ DVE)." },
+      { id: 73, courseNum: 19, course: "Hémorragie Méningée - HSA", qcm: 71, page: "p. 53", topYield: false, statement: "Le scanner cérébral en urgence devant une suspicion d'HSA doit être fait SANS injection, et la PL n'est réalisée que si le scanner est normal.", isTrue: true, explanation: "L'injection masquerait le sang frais. Une PL normale 12 h après le début de la céphalée élimine formellement l'HSA." },
+      { id: 74, courseNum: 19, course: "Hémorragie Méningée - HSA", qcm: 71, page: "p. 54", topYield: false, statement: "Dans l'HSA, la Nimodipine est prescrite afin de maintenir la pression artérielle systolique au-dessus de 160 mmHg.", isTrue: false, explanation: "La Nimodipine prévient le vasospasme mais exerce un effet hypotenseur. Avant sécurisation de l'anévrisme, on vise une PAS < 140–160 mmHg." },
+
+      { id: 75, courseNum: 20, course: "Maladies du Motoneurone - SLA", qcm: 65, page: "p. 56", topYield: false, statement: "Dans la SLA, les réflexes cutanéo-abdominaux restent conservés et il n'existe aucun trouble sensitif, sphinctérien ni oculomoteur.", isTrue: true, explanation: "Conflit sémiologique typique : ROT vifs dans un territoire amyotrophié + fasciculations. L'ENMG confirme l'atteinte motrice pure." },
+      { id: 76, courseNum: 20, course: "Maladies du Motoneurone - SLA", qcm: 65, page: "p. 56", topYield: false, statement: "La forme bulbaire pure de la SLA prédomine chez l'homme jeune et répond favorablement aux corticoïdes.", isTrue: false, explanation: "Elle prédomine chez la FEMME âgée (> 70 ans) avec un mauvais pronostic. Les corticoïdes et immunosuppresseurs sont inefficaces dans la SLA (seul le Riluzole ralentit l'évolution)." },
+
+      { id: 77, courseNum: 21, course: "Coma", qcm: 61, page: "p. 59", topYield: false, statement: "Le coma de stade IV OMS (mort encéphalique) s'accompagne d'une hypertonie de décérébration.", isTrue: false, explanation: "Le stade IV comporte une HYPOTONIE musculaire (jamais de décérébration), une mydriase, une abolition totale des réflexes du tronc et 2 EEG plats à 4–6 h d'intervalle." },
+      { id: 78, courseNum: 21, course: "Coma", qcm: 61, page: "p. 60", topYield: false, statement: "Devant tout coma, la priorité absolue est d'assurer les fonctions vitales (ABC, intubation si GCS <= 8) et de faire une glycémie capillaire avant l'examen neurologique détaillé ou l'imagerie.", isTrue: true, explanation: "Un coma hypoglycémique (sueurs profuses + Babinski bilatéral) impose du sérum glucosé G30 IV immédiat." },
+      { id: 79, courseNum: 21, course: "Coma", qcm: 61, page: "p. 59", topYield: false, statement: "Une intoxication aiguë aux opiacés ou aux benzodiazépines entraîne une mydriase bilatérale aréactive.", isTrue: false, explanation: "Opiacés (antidote : Naloxone), BZD (antidote : Flumazénil) et atteinte protubérantielle donnent un MYOSIS bilatéral serré." },
+
+      { id: 80, courseNum: 22, course: "Myopathies", qcm: 57, page: "p. 62", topYield: false, statement: "La maladie de Steinert (DM1) fait exception parmi les myopathies car son déficit moteur est DISTAL, associé à une myotonie vraie et un ptosis fixe.", isTrue: true, explanation: "Autosomique dominante (expansion CTG, chr 19), avec cataracte, calvitie frontale (80 % des hommes), diabète et troubles conductifs cardiaques." },
+      { id: 81, courseNum: 22, course: "Myopathies", qcm: 57, page: "p. 63", topYield: false, statement: "La myosite à inclusions sporadique répond très bien à la corticothérapie et aux immunosuppresseurs.", isTrue: false, explanation: "Adulte > 50 ans, déficit asymétrique des quadriceps et fléchisseurs des doigts, sans signes cutanés ni PID : elle est REBELLE aux corticoïdes et immunosuppresseurs." },
+      { id: 82, courseNum: 22, course: "Myopathies", qcm: 57, page: "p. 61", topYield: false, statement: "Dans la dystrophie de Duchenne (liée à l'X), la dystrophine est totalement absente et l'immunohistochimie de la biopsie musculaire apporte le diagnostic de certitude.", isTrue: true, explanation: "Garçons uniquement (jamais de transmission père-fils), début 3–5 ans, signe de Gowers, pseudohypertrophie des mollets, atteinte cardiaque quasi constante." },
+
+      { id: 83, courseNum: 23, course: "Infections & Parasitoses SNC", qcm: 52, page: "p. 65", topYield: false, statement: "L'encéphalite herpétique (HSV-1) se traduit à l'IRM par des lésions temporales strictement symétriques.", isTrue: false, explanation: "Elle est nécrosante, hémorragique et ASYMÉTRIQUE (régions temporales, fronto-orbitaires et insulaires). Traitement urgent : Aciclovir IV 15–21 jours." },
+      { id: 84, courseNum: 23, course: "Infections & Parasitoses SNC", qcm: 52, page: "p. 64", topYield: false, statement: "Un empyème intracrânien secondaire à une infection ORL ne se traite jamais par antibiothérapie seule : il impose une évacuation par volet osseux.", isTrue: true, explanation: "Contrairement à l'abcès cérébral (aspect en cocarde) qui relève de la trépano-ponction + antibiothérapie IV adaptée après prélèvements." },
+      { id: 85, courseNum: 23, course: "Infections & Parasitoses SNC", qcm: 52, page: "p. 66", topYield: false, statement: "Le traitement de référence du kyste hydatique cérébral est la ponction-aspiration stéréotaxique.", isTrue: false, explanation: "La ponction est formellement interdite (risque de rupture et choc anaphylactique) : seul l'exérèse chirurgicale par hydropulsion sans effondrement est curative." },
+
+      { id: 86, courseNum: 24, course: "Spina Bifida", qcm: 38, page: "p. 68", topYield: false, statement: "Les taches café-au-lait en regard du rachis sont un signe cutané typique de dysraphie spinale.", isTrue: false, explanation: "Les taches café-au-lait orientent vers la NF1. Les signes cutanés d'une dysraphie sont : lipome lombosacré, angiome, atrophie cutanée et touffe de cheveux." },
+      { id: 87, courseNum: 24, course: "Spina Bifida", qcm: 38, page: "p. 68", topYield: false, statement: "La chirurgie de fermeture d'une myéloméningocèle se fait précocement (< 48 h), mais la dérivation ventriculo-péritonéale (DVP) n'est jamais réalisée en 1re intention.", isTrue: true, explanation: "Déhiscence de l'arc vertébral postérieur (jamais des corps antérieurs) ; l'hydrocéphalie peut se stabiliser avant d'envisager une dérivation." },
+
+      { id: 88, courseNum: 25, course: "Examen Neurologique", qcm: 28, page: "p. 69", topYield: false, statement: "Dans le réflexe cornéen, la voie afférente est le nerf maxillaire (V2) et la réponse est un clignement strictement homolatéral.", isTrue: false, explanation: "Voie afférente = branche ophtalmique du trijumeau (V1), voie efférente = nerf facial (VII), réponse = clignement BILATÉRAL." },
+      { id: 89, courseNum: 25, course: "Examen Neurologique", qcm: 28, page: "p. 70", topYield: false, statement: "Dans la paralysie faciale centrale, le signe de Charles Bell est négatif et il existe une dissociation automatico-volontaire.", isTrue: true, explanation: "La PFC épargne le territoire supérieur (front). La PFP touche les 2 étages (front lisse, Charles Bell positif, cils de Souques, réflexe cornéen aboli, pas de dissociation)." },
+
+      { id: 90, courseNum: 26, course: "Compression Médullaire Lente", qcm: 25, page: "p. 71", topYield: false, statement: "Sur la courbe de Guiot, les 4 premiers stades de compression médullaire sont réversibles, mais le stade 5 (paraplégie flasque) est irréversible.", isTrue: true, explanation: "Par ischémie et myélomalacie. L'IRM médullaire sans et avec injection est l'examen d'urgence ; la PL est contre-indiquée." },
+      { id: 91, courseNum: 26, course: "Compression Médullaire Lente", qcm: 25, page: "p. 71", topYield: false, statement: "Dans une compression médullaire lente, les ROT sont vifs dans le syndrome lésionnel et abolis dans le syndrome sous-lésionnel.", isTrue: false, explanation: "C'est l'inverse : le syndrome lésionnel est radiculaire/périphérique (ROT abolis), tandis que le syndrome sous-lésionnel est pyramidal/central (ROT vifs, spasticité, Babinski)." }
+    ];
+
+    /* =========================================================================
+       PERSISTANCE & ÉTAT DE L'APPLICATION
+       ========================================================================= */
+    const STORAGE_KEY = 'dr_chams_neuro_vp_v1';
+
+    let store = {
+      masteredIds: [],
+      toReviewIds: [],
+      favoriteIds: [],
+      bestStreak: 0
+    };
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          store.masteredIds = Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [];
+          store.toReviewIds = Array.isArray(parsed.toReviewIds) ? parsed.toReviewIds : [];
+          store.favoriteIds = Array.isArray(parsed.favoriteIds) ? parsed.favoriteIds : [];
+          store.bestStreak = typeof parsed.bestStreak === 'number' ? parsed.bestStreak : 0;
+        }
+      } catch (e) {
+        // Fallback silencieux si localStorage est indisponible
+      }
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {
+        // Ignorer en navigation privée restrictive
+      }
+    }
+
+    const state = {
+      mode: 'all',           // 'all' | 'top' | 'review' | 'fav' | 'course' | 'session_errors'
+      selectedCourse: null,  // 1..26 ou null
+      shuffle: false,
+      deck: [],
+      index: 0,
+      answered: false,
+      streak: 0,
+      sessionCorrect: 0,
+      sessionMissedIds: []
+    };
+
+    /* =========================================================================
+       CONSTRUCTION DU DECK & FILTRAGE
+       ========================================================================= */
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildDeck() {
+      let list = [];
+      if (state.mode === 'all') {
+        list = CARDS.slice();
+      } else if (state.mode === 'top') {
+        list = CARDS.filter(c => c.topYield);
+      } else if (state.mode === 'review') {
+        list = CARDS.filter(c => store.toReviewIds.includes(c.id));
+      } else if (state.mode === 'fav') {
+        list = CARDS.filter(c => store.favoriteIds.includes(c.id));
+      } else if (state.mode === 'course' && state.selectedCourse !== null) {
+        list = CARDS.filter(c => c.courseNum === state.selectedCourse);
+      } else if (state.mode === 'session_errors') {
+        list = CARDS.filter(c => state.sessionMissedIds.includes(c.id));
+      }
+
+      if (state.shuffle) list = shuffleArray(list);
+
+      state.deck = list;
+      state.index = 0;
+      state.answered = false;
+      state.sessionCorrect = 0;
+      state.sessionMissedIds = [];
+      render();
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      if (mode !== 'course') state.selectedCourse = null;
+      buildDeck();
+    }
+
+    function selectCourse(courseNum) {
+      if (courseNum === null) {
+        state.mode = 'all';
+        state.selectedCourse = null;
+      } else {
+        state.mode = 'course';
+        state.selectedCourse = courseNum;
+      }
+      closeCourseDrawer();
+      buildDeck();
+    }
+
+    function toggleShuffle() {
+      state.shuffle = !state.shuffle;
+      document.getElementById('btn-shuffle').classList.toggle('shuffle-on', state.shuffle);
+      buildDeck();
+    }
+
+    function restartCurrentDeck() {
+      buildDeck();
+    }
+
+    function startSessionErrors() {
+      if (state.sessionMissedIds.length === 0) return;
+      state.mode = 'session_errors';
+      const missedCopy = state.sessionMissedIds.slice();
+      state.deck = CARDS.filter(c => missedCopy.includes(c.id));
+      if (state.shuffle) state.deck = shuffleArray(state.deck);
+      state.index = 0;
+      state.answered = false;
+      state.sessionCorrect = 0;
+      state.sessionMissedIds = [];
+      render();
+    }
+
+    /* =========================================================================
+       RENDU DE L'INTERFACE
+       ========================================================================= */
+    function updateHeaderAndPills() {
+      document.getElementById('mastered-count').textContent = store.masteredIds.length;
+      document.getElementById('count-top').textContent = CARDS.filter(c => c.topYield).length;
+
+      const revBadge = document.getElementById('count-review');
+      revBadge.textContent = store.toReviewIds.length;
+      revBadge.className = 'count-badge' + (store.toReviewIds.length > 0 ? ' warn' : '');
+
+      const favBadge = document.getElementById('count-fav');
+      favBadge.textContent = store.favoriteIds.length;
+      favBadge.className = 'count-badge' + (store.favoriteIds.length > 0 ? ' amber' : '');
+
+      document.getElementById('mode-all').classList.toggle('active', state.mode === 'all');
+      document.getElementById('mode-top').classList.toggle('active', state.mode === 'top');
+      document.getElementById('mode-review').classList.toggle('active', state.mode === 'review');
+      document.getElementById('mode-fav').classList.toggle('active', state.mode === 'fav');
+
+      const filterBtn = document.getElementById('btn-open-drawer');
+      const filterLbl = document.getElementById('filter-btn-label');
+      if (state.mode === 'course' && state.selectedCourse !== null) {
+        filterBtn.classList.add('active-filter');
+        filterLbl.textContent = 'Cours ' + String(state.selectedCourse).padStart(2, '0');
+      } else {
+        filterBtn.classList.remove('active-filter');
+        filterLbl.textContent = 'Cours';
+      }
+    }
+
+    function render() {
+      updateHeaderAndPills();
+
+      const cardContainer = document.getElementById('card-container');
+      const emptyCard = document.getElementById('empty-card');
+      const summaryCard = document.getElementById('summary-card');
+      const actionFooter = document.getElementById('action-footer');
+      const progressWrap = document.getElementById('progress-wrap');
+
+      // Cas 1 : Deck vide
+      if (state.deck.length === 0) {
+        cardContainer.classList.add('hidden');
+        summaryCard.classList.add('hidden');
+        actionFooter.classList.add('hidden');
+        progressWrap.classList.add('hidden');
+        emptyCard.classList.remove('hidden');
+
+        if (state.mode === 'review') {
+          document.getElementById('empty-title').textContent = 'Aucune carte à revoir';
+          document.getElementById('empty-sub').textContent = 'Vos erreurs apparaîtront automatiquement ici pour une révision ciblée.';
+        } else if (state.mode === 'fav') {
+          document.getElementById('empty-title').textContent = 'Aucun favori enregistré';
+          document.getElementById('empty-sub').textContent = 'Appuyez sur l\'icône signet en haut d\'une carte pour la retrouver ici.';
+        } else {
+          document.getElementById('empty-title').textContent = 'Aucune carte disponible';
+          document.getElementById('empty-sub').textContent = 'Sélectionnez une autre catégorie pour continuer.';
+        }
+        return;
+      }
+
+      // Cas 2 : Fin de série
+      if (state.index >= state.deck.length) {
+        cardContainer.classList.add('hidden');
+        emptyCard.classList.add('hidden');
+        actionFooter.classList.add('hidden');
+        progressWrap.classList.remove('hidden');
+        summaryCard.classList.remove('hidden');
+
+        const total = state.deck.length;
+        const ok = state.sessionCorrect;
+        const ko = state.sessionMissedIds.length;
+        const acc = total > 0 ? Math.round((ok / total) * 100) : 0;
+
+        document.getElementById('deck-pos-label').textContent = `${total} / ${total}`;
+        document.getElementById('progress-fill').style.width = '100%';
+        document.getElementById('streak-label').textContent = `Série : ${state.streak}`;
+
+        document.getElementById('sum-acc').textContent = acc + ' %';
+        document.getElementById('sum-ok').textContent = ok;
+        document.getElementById('sum-ko').textContent = ko;
+        document.getElementById('summary-sub').textContent =
+          ko === 0
+            ? 'Sans-faute sur cette série. Tous les pièges ont été déjoués.'
+            : `${ko} piège${ko > 1 ? 's' : ''} manqué${ko > 1 ? 's' : ''} et ajouté${ko > 1 ? 's' : ''} automatiquement à "À revoir".`;
+
+        const btnErr = document.getElementById('btn-sum-review');
+        if (ko > 0) {
+          btnErr.classList.remove('hidden');
+          btnErr.textContent = `Revoir uniquement mes erreurs (${ko})`;
+        } else {
+          btnErr.classList.add('hidden');
+        }
+        return;
+      }
+
+      // Cas 3 : Carte active
+      emptyCard.classList.add('hidden');
+      summaryCard.classList.add('hidden');
+      cardContainer.classList.remove('hidden');
+      actionFooter.classList.remove('hidden');
+      progressWrap.classList.remove('hidden');
+
+      const card = state.deck[state.index];
+      const total = state.deck.length;
+      const pct = Math.round(((state.index) / total) * 100);
+
+      document.getElementById('deck-pos-label').textContent = `${state.index + 1} / ${total}`;
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('streak-label').textContent = `Série : ${state.streak}`;
+
+      const numStr = String(card.courseNum).padStart(2, '0');
+      document.getElementById('card-course-pill').textContent = `${numStr} · ${card.course} · ${card.qcm} Q`;
+      document.getElementById('card-page-pill').textContent = `Fiche ${card.page}`;
+      document.getElementById('statement-text').textContent = card.statement;
+
+      // Favori
+      const isFav = store.favoriteIds.includes(card.id);
+      const bmBtn = document.getElementById('btn-bookmark');
+      bmBtn.classList.toggle('active', isFav);
+      document.getElementById('bookmark-svg').setAttribute('fill', isFav ? 'currentColor' : 'none');
+
+      // Réinitialisation visuelle de la carte
+      const elCard = document.getElementById('statement-card');
+      elCard.classList.remove('answered-correct', 'answered-wrong', 'is-answered', 'swipe-left', 'swipe-right');
+      elCard.style.transform = '';
+      document.getElementById('stamp-left').style.opacity = '0';
+      document.getElementById('stamp-right').style.opacity = '0';
+
+      document.getElementById('status-bar').classList.add('hidden');
+      document.getElementById('explanation-box').classList.add('hidden');
+      document.getElementById('swipe-hint').classList.remove('hidden');
+
+      document.getElementById('choice-grid').classList.remove('hidden');
+      document.getElementById('btn-next').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       SOUMISSION D'UNE RÉPONSE & BOUCLE INTELLIGENTE "À REVOIR"
+       ========================================================================= */
+    function submitAnswer(userSaysTrue) {
+      if (state.answered || state.index >= state.deck.length) return;
+      state.answered = true;
+
+      const card = state.deck[state.index];
+      const isCorrect = (userSaysTrue === card.isTrue);
+
+      let reviewTagText = '';
+
+      if (isCorrect) {
+        state.sessionCorrect++;
+        state.streak++;
+        if (state.streak > store.bestStreak) store.bestStreak = state.streak;
+
+        if (!store.masteredIds.includes(card.id)) {
+          store.masteredIds.push(card.id);
+        }
+        // Si on est en mode "À revoir", une bonne réponse retire la carte de la liste
+        if (state.mode === 'review' && store.toReviewIds.includes(card.id)) {
+          store.toReviewIds = store.toReviewIds.filter(id => id !== card.id);
+          reviewTagText = 'Retiré de "À revoir"';
+        }
+      } else {
+        state.streak = 0;
+        if (!state.sessionMissedIds.includes(card.id)) {
+          state.sessionMissedIds.push(card.id);
+        }
+        if (!store.toReviewIds.includes(card.id)) {
+          store.toReviewIds.push(card.id);
+          reviewTagText = 'Ajouté à "À revoir"';
+        } else {
+          reviewTagText = 'Conservé dans "À revoir"';
+        }
+      }
+
+      saveStore();
+      updateHeaderAndPills();
+
+      // Mise à jour de la carte
+      const elCard = document.getElementById('statement-card');
+      elCard.style.transform = '';
+      elCard.classList.remove('swipe-left', 'swipe-right');
+      elCard.classList.add('is-answered', isCorrect ? 'answered-correct' : 'answered-wrong');
+      document.getElementById('stamp-left').style.opacity = '0';
+      document.getElementById('stamp-right').style.opacity = '0';
+
+      // Barre de statut
+      const statusBar = document.getElementById('status-bar');
+      const statusLeft = document.getElementById('status-bar-left');
+      const revTag = document.getElementById('review-tag');
+
+      statusBar.className = 'status-bar ' + (isCorrect ? 'ok' : 'ko');
+      const iconSvg = isCorrect
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+      let statusLabel = '';
+      if (isCorrect && card.isTrue) statusLabel = 'BIEN VU · Affirmation VRAIE';
+      else if (isCorrect && !card.isTrue) statusLabel = 'PIÈGE DÉJOUÉ · Affirmation FAUSSE';
+      else if (!isCorrect && !card.isTrue) statusLabel = 'PIÉGÉ · C\'était FAUX (Piège QCM)';
+      else statusLabel = 'RATÉ · C\'était VRAI';
+
+      statusLeft.innerHTML = iconSvg + '<span>' + statusLabel + '</span>';
+
+      if (reviewTagText) {
+        revTag.textContent = reviewTagText;
+        revTag.classList.remove('hidden');
+      } else {
+        revTag.classList.add('hidden');
+      }
+
+      // Explication
+      const explBox = document.getElementById('explanation-box');
+      explBox.className = 'explanation-box ' + (isCorrect ? 'is-correct' : 'is-wrong');
+      document.getElementById('explanation-text').textContent = card.explanation;
+
+      document.getElementById('swipe-hint').classList.add('hidden');
+      document.getElementById('streak-label').textContent = `Série : ${state.streak}`;
+
+      // Bouton Suivant
+      document.getElementById('choice-grid').classList.add('hidden');
+      document.getElementById('btn-next').classList.remove('hidden');
+    }
+
+    function nextCard() {
+      if (!state.answered) return;
+      state.index++;
+      state.answered = false;
+      render();
+    }
+
+    function toggleBookmark(ev) {
+      ev.stopPropagation();
+      if (state.index >= state.deck.length) return;
+      const card = state.deck[state.index];
+      const idx = store.favoriteIds.indexOf(card.id);
+      if (idx === -1) store.favoriteIds.push(card.id);
+      else store.favoriteIds.splice(idx, 1);
+      saveStore();
+      updateHeaderAndPills();
+      const isFav = store.favoriteIds.includes(card.id);
+      document.getElementById('btn-bookmark').classList.toggle('active', isFav);
+      document.getElementById('bookmark-svg').setAttribute('fill', isFav ? 'currentColor' : 'none');
+    }
+
+    /* =========================================================================
+       TIROIR DES 26 COURS
+       ========================================================================= */
+    function openCourseDrawer() {
+      hideResetConfirm();
+      const listEl = document.getElementById('drawer-list');
+      listEl.innerHTML = '';
+
+      // Option "Tous les cours"
+      const allBtn = document.createElement('button');
+      allBtn.className = 'course-item' + (state.mode === 'all' ? ' selected' : '');
+      allBtn.onclick = () => selectCourse(null);
+      allBtn.innerHTML = `
+        <div>
+          <div class="ci-name">Tous les 26 cours</div>
+          <div class="ci-meta">2 501 QCM &middot; 91 affirmations</div>
+        </div>
+        <div class="ci-right">
+          <span class="ci-prog ${store.masteredIds.length === CARDS.length ? 'done' : ''}">${store.masteredIds.length}/91</span>
+        </div>
+      `;
+      listEl.appendChild(allBtn);
+
+      // Liste des 26 cours dans l'ordre de rendement QCM
+      const courseMap = new Map();
+      CARDS.forEach(c => {
+        if (!courseMap.has(c.courseNum)) {
+          courseMap.set(c.courseNum, { num: c.courseNum, name: c.course, qcm: c.qcm, cards: [] });
+        }
+        courseMap.get(c.courseNum).cards.push(c);
+      });
+
+      courseMap.forEach(crs => {
+        const mastered = crs.cards.filter(c => store.masteredIds.includes(c.id)).length;
+        const total = crs.cards.length;
+        const numStr = String(crs.num).padStart(2, '0');
+        const btn = document.createElement('button');
+        btn.className = 'course-item' + (state.mode === 'course' && state.selectedCourse === crs.num ? ' selected' : '');
+        btn.onclick = () => selectCourse(crs.num);
+        btn.innerHTML = `
+          <div>
+            <div class="ci-name">${numStr} &middot; ${crs.name}</div>
+            <div class="ci-meta">${crs.qcm} QCM &middot; ${total} carte${total > 1 ? 's' : ''}</div>
+          </div>
+          <div class="ci-right">
+            <span class="ci-prog ${mastered === total ? 'done' : ''}">${mastered}/${total}</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#52667A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        `;
+        listEl.appendChild(btn);
+      });
+
+      document.getElementById('course-drawer').classList.remove('hidden');
+    }
+
+    function closeCourseDrawer() {
+      document.getElementById('course-drawer').classList.add('hidden');
+    }
+
+    function showResetConfirm() {
+      document.getElementById('reset-confirm').classList.remove('hidden');
+    }
+
+    function hideResetConfirm() {
+      document.getElementById('reset-confirm').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      store = { masteredIds: [], toReviewIds: [], favoriteIds: [], bestStreak: 0 };
+      saveStore();
+      state.streak = 0;
+      hideResetConfirm();
+      closeCourseDrawer();
+      setMode('all');
+    }
+
+    /* =========================================================================
+       GESTES TACTILES (SWIPE GAUCHE = PIÈGE, SWIPE DROITE = VRAI) & TAP RAPIDE
+       ========================================================================= */
+    function initCardGestures() {
+      const cardEl = document.getElementById('statement-card');
+      const bodyEl = document.getElementById('card-body');
+      const stampL = document.getElementById('stamp-left');
+      const stampR = document.getElementById('stamp-right');
+
+      let startX = 0, startY = 0, dx = 0, tracking = false, isHorizontal = false;
+
+      // Tap sur le corps de la carte après réponse -> Carte suivante
+      bodyEl.addEventListener('click', (e) => {
+        if (e.target.closest('.btn-bookmark')) return;
+        if (state.answered) nextCard();
+      });
+
+      cardEl.addEventListener('touchstart', (e) => {
+        if (state.answered || e.touches.length !== 1) return;
+        if (e.target.closest('.btn-bookmark')) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        dx = 0;
+        tracking = true;
+        isHorizontal = false;
+      }, { passive: true });
+
+      cardEl.addEventListener('touchmove', (e) => {
+        if (!tracking || state.answered) return;
+        const curX = e.touches[0].clientX;
+        const curY = e.touches[0].clientY;
+        const diffX = curX - startX;
+        const diffY = curY - startY;
+
+        if (!isHorizontal) {
+          if (Math.abs(diffX) > 10 && Math.abs(diffX) > Math.abs(diffY) * 1.15) {
+            isHorizontal = true;
+            cardEl.classList.add('dragging');
+          } else if (Math.abs(diffY) > 12) {
+            tracking = false;
+            return;
+          } else {
+            return;
+          }
+        }
+
+        dx = diffX;
+        const rot = Math.max(-8, Math.min(8, dx * 0.035));
+        cardEl.style.transform = `translateX(${dx}px) rotate(${rot}deg)`;
+
+        const ratio = Math.min(1, Math.abs(dx) / 95);
+        if (dx < -15) {
+          cardEl.classList.add('swipe-left');
+          cardEl.classList.remove('swipe-right');
+          stampL.style.opacity = String(ratio);
+          stampR.style.opacity = '0';
+        } else if (dx > 15) {
+          cardEl.classList.add('swipe-right');
+          cardEl.classList.remove('swipe-left');
+          stampR.style.opacity = String(ratio);
+          stampL.style.opacity = '0';
+        } else {
+          cardEl.classList.remove('swipe-left', 'swipe-right');
+          stampL.style.opacity = '0';
+          stampR.style.opacity = '0';
+        }
+      }, { passive: true });
+
+      const endSwipe = () => {
+        if (!tracking) return;
+        tracking = false;
+        cardEl.classList.remove('dragging');
+        if (isHorizontal && Math.abs(dx) >= 75) {
+          submitAnswer(dx > 0);
+        } else {
+          cardEl.style.transform = '';
+          cardEl.classList.remove('swipe-left', 'swipe-right');
+          stampL.style.opacity = '0';
+          stampR.style.opacity = '0';
+        }
+      };
+
+      cardEl.addEventListener('touchend', endSwipe, { passive: true });
+      cardEl.addEventListener('touchcancel', endSwipe, { passive: true });
+    }
+
+    /* =========================================================================
+       RACCOURCIS CLAVIER (DESKTOP)
+       ========================================================================= */
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('course-drawer').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeCourseDrawer();
+        return;
+      }
+      if (state.deck.length === 0 || state.index >= state.deck.length) return;
+
+      const k = e.key.toLowerCase();
+      if (!state.answered) {
+        if (e.key === 'ArrowLeft' || k === 'f') {
+          e.preventDefault();
+          submitAnswer(false);
+        } else if (e.key === 'ArrowRight' || k === 'v') {
+          e.preventDefault();
+          submitAnswer(true);
+        }
+      } else {
+        if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextCard();
+        }
+      }
+    });
+
+    /* =========================================================================
+       INITIALISATION
+       ========================================================================= */
+    window.onload = function () {
+      loadStore();
+      initCardGestures();
+      buildDeck();
+    };
+  </script>
+</body>
+</html>
