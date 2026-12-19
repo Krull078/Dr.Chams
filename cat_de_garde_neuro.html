@@ -869,7 +869,7 @@
 
   <script>
     /* =========================================================================
-       DATASET COMPLET : 12 GARDES DE NEUROLOGIE (VÉRIFIÉES SUR LES FICHES PDF)
+       DATASET COMPLET : 12 GARDES DE NEUROLOGIE
        ========================================================================= */
     const CASES = [
       {
@@ -877,7 +877,7 @@
         urgency: "URGENCE VITALE",
         urgencyType: "vital",
         title: "Coma & Traumatisme Crânien Grave (HED)",
-        ref: "Fiches p. 39, 58–60",
+        ref: "",
         vitals: ["GCS 7/15 (Y2 V2 M3)", "PA 165/95 mmHg", "FC 54 bpm", "Mydriase D aréactive"],
         vignette: "Homme de 26 ans, AVP moto. Après un intervalle libre de 5 heures, aggravation brutale : ouverture des yeux à la douleur (Y2), sons incompréhensibles (V2), flexion anormale en décortication (M3). Mydriase unilatérale aréactive droite et hémiparésie gauche.",
         steps: [
@@ -885,10 +885,10 @@
             prompt: "Priorité absolue à l'accueil — Ordre des gestes",
             revealed: null,
             options: [
-              { text: "Stabiliser les fonctions vitales (ABC) : intubation + ventilation (GCS ≤ 8), collier cervical et glycémie capillaire AVANT toute imagerie.", correct: true, fatal: false, explanation: "Devant tout coma ou TC grave (GCS ≤ 8), l'ordre strict est : ABC (intubation, oxygénation, hémodynamique) + collier cervical (tout TC grave est un traumatisé cervical potentiel) + glycémie capillaire avant le scanner (Fiches p. 39, 60)." },
+              { text: "Stabiliser les fonctions vitales (ABC) : intubation + ventilation (GCS ≤ 8), collier cervical et glycémie capillaire AVANT toute imagerie.", correct: true, fatal: false, explanation: "Devant tout coma ou TC grave (GCS ≤ 8), l'ordre strict est : ABC (intubation, oxygénation, hémodynamique) + collier cervical (tout TC grave est un traumatisé cervical potentiel) + glycémie capillaire avant le scanner." },
               { text: "Envoyer immédiatement le patient au scanner cérébral avant de l'intuber pour ne pas perdre de temps.", correct: false, fatal: true, explanation: "Cascade physiopathologique : chez un patient en coma (GCS 7 ≤ 8), l'hypoxie et l'hypercapnie (PaCO2 = puissant vasodilatateur cérébral) provoquent une vasodilatation intracrânienne massive, aggravant brutalement l'HIC et l'engagement temporal avant même la fin du scanner." },
-              { text: "Réaliser une ponction lombaire en urgence puis perfuser du sérum glucosé.", correct: false, fatal: true, explanation: "Double erreur mortelle : (1) Mydriase unilatérale aréactive = engagement temporal → PL formellement interdite (risque d'engagement fatal) ; (2) Le sérum glucosé est hypotonique et aggrave l'œdème cérébral (Fiches p. 16, 39)." },
-              { text: "Administrer des corticoïdes IV à forte dose pour réduire l'œdème cérébral traumatique.", correct: false, fatal: false, explanation: "Piège QCM classique : les corticoïdes à forte dose sont contre-indiqués dans les traumatismes crâniens (ils sont réservés à l'œdème tumoral, Fiches p. 16, 39)." }
+              { text: "Réaliser une ponction lombaire en urgence puis perfuser du sérum glucosé.", correct: false, fatal: true, explanation: "Double erreur mortelle : (1) Mydriase unilatérale aréactive = engagement temporal → PL formellement interdite (risque d'engagement fatal) ; (2) Le sérum glucosé est hypotonique et aggrave l'œdème cérébral." },
+              { text: "Administrer des corticoïdes IV à forte dose pour réduire l'œdème cérébral traumatique.", correct: false, fatal: false, explanation: "Piège QCM classique : les corticoïdes à forte dose sont contre-indiqués dans les traumatismes crâniens (ils sont réservés à l'œdème tumoral)." }
             ]
           },
           {
@@ -896,19 +896,19 @@
             revealed: "Patient intubé, collier cervical en place, glycémie normale. La TDM cérébrale sans injection montre une hyperdensité spontanée extra-axiale droite en lentille biconvexe ne franchissant pas les sutures, avec fracture de l'écaille temporale.",
             options: [
               { text: "Hématome Extra-Dural (HED) par saignement artériel (rupture de l'artère méningée moyenne) avec engagement temporal droit.", correct: true, fatal: false, explanation: "Lentille biconvexe hyperdense limitée par les sutures + intervalle libre (4–8 h) + fracture de l'écaille temporale = HED par rupture de l'artère méningée moyenne (issue de la carotide externe/maxillaire). L'engagement de l'uncus droit comprime le nerf III droit (mydriase homolatérale) et le pédoncule (hémiparésie controlatérale)." },
-              { text: "Hématome Sous-Dural Aigu (HSDA) par rupture des veines ponts.", correct: false, fatal: false, explanation: "L'HSDA est un saignement veineux donnant un croissant de lune concave en dedans franchissant les sutures, avec coma d'emblée sans intervalle libre (Fiche p. 40)." },
-              { text: "Hématome Sous-Dural Chronique (HSDC) décompensé.", correct: false, fatal: false, explanation: "L'HSDC touche le sujet âgé (> 75 ans, AVK/alcool/déshydratation) avec hypodensité en croissant de lune d'apparition progressive sur 3 semaines à 3 mois (Fiche p. 40)." },
-              { text: "Contusion cérébrale simple avec engagement amygdalien.", correct: false, fatal: false, explanation: "La mydriase unilatérale aréactive homolatérale signe un engagement temporal à travers la fente de Bichat (foramen de Pacchioni), et non un engagement amygdalien (mydriase bilatérale + triade de Cushing, Fiche p. 15)." }
+              { text: "Hématome Sous-Dural Aigu (HSDA) par rupture des veines ponts.", correct: false, fatal: false, explanation: "L'HSDA est un saignement veineux donnant un croissant de lune concave en dedans franchissant les sutures, avec coma d'emblée sans intervalle libre." },
+              { text: "Hématome Sous-Dural Chronique (HSDC) décompensé.", correct: false, fatal: false, explanation: "L'HSDC touche le sujet âgé (> 75 ans, AVK/alcool/déshydratation) avec hypodensité en croissant de lune d'apparition progressive sur 3 semaines à 3 mois." },
+              { text: "Contusion cérébrale simple avec engagement amygdalien.", correct: false, fatal: false, explanation: "La mydriase unilatérale aréactive homolatérale signe un engagement temporal à travers la fente de Bichat (foramen de Pacchioni), et non un engagement amygdalien (mydriase bilatérale + triade de Cushing)." }
             ]
           },
           {
             prompt: "Décision thérapeutique & Prévention des ACSOS",
             revealed: null,
             options: [
-              { text: "Évacuation neurochirurgicale en urgence + maintien PAS ≥ 110 mmHg, SpO2 > 90 %, normocapnie et surélévation de la tête à 30°.", correct: true, fatal: false, explanation: "L'HED compressif avec engagement est une urgence neurochirurgicale absolue. Pour préserver la PPC (PPC = PAM − PIC), il faut lutter contre les ACSOS : PAS ≥ 110 mmHg, SpO2 > 90 %, normocapnie, tête à 30° (Fiches p. 14, 39)." },
-              { text: "Abaisser rapidement la pression artérielle sous 100/50 mmHg pour limiter le saignement artériel.", correct: false, fatal: true, explanation: "Cascade physiopathologique : selon PPC = PAM − PIC, toute hypotension effondre brutalement la pression de perfusion cérébrale, déclenchant une ischémie cérébrale secondaire irréversible (Fiches p. 14, 39)." },
-              { text: "Surveillance clinique toutes les 2 heures en réanimation avec contrôle TDM à 24 heures.", correct: false, fatal: false, explanation: "La surveillance seule est réservée aux très petits HED asymptomatiques bien tolérés. Avec anisocorie et coma, le retard chirurgical est fatal (Fiche p. 39)." },
-              { text: "Mettre le patient en position tête basse (Trendelenburg) et prescrire un diurétique.", correct: false, fatal: false, explanation: "La position tête basse bloque le retour veineux jugulaire et majore immédiatement la PIC (Fiche p. 16)." }
+              { text: "Évacuation neurochirurgicale en urgence + maintien PAS ≥ 110 mmHg, SpO2 > 90 %, normocapnie et surélévation de la tête à 30°.", correct: true, fatal: false, explanation: "L'HED compressif avec engagement est une urgence neurochirurgicale absolue. Pour préserver la PPC (PPC = PAM − PIC), il faut lutter contre les ACSOS : PAS ≥ 110 mmHg, SpO2 > 90 %, normocapnie, tête à 30°." },
+              { text: "Abaisser rapidement la pression artérielle sous 100/50 mmHg pour limiter le saignement artériel.", correct: false, fatal: true, explanation: "Cascade physiopathologique : selon PPC = PAM − PIC, toute hypotension effondre brutalement la pression de perfusion cérébrale, déclenchant une ischémie cérébrale secondaire irréversible." },
+              { text: "Surveillance clinique toutes les 2 heures en réanimation avec contrôle TDM à 24 heures.", correct: false, fatal: false, explanation: "La surveillance seule est réservée aux très petits HED asymptomatiques bien tolérés. Avec anisocorie et coma, le retard chirurgical est fatal." },
+              { text: "Mettre le patient en position tête basse (Trendelenburg) et prescrire un diurétique.", correct: false, fatal: false, explanation: "La position tête basse bloque le retour veineux jugulaire et majore immédiatement la PIC." }
             ]
           }
         ],
@@ -927,7 +927,7 @@
         urgency: "URGENCE VITALE",
         urgencyType: "vital",
         title: "AVC Ischémique Aigu (< 4h30)",
-        ref: "Fiches p. 34–36",
+        ref: "",
         vitals: ["Délai : 2h15", "NIHSS : 14", "TA : 175/95 mmHg", "Glycémie : 1,4 g/L"],
         vignette: "Homme de 64 ans, hypertendu, fibrillation atriale connue non anticoagulée. Installation brutale il y a 2h15 d'une hémiplégie droite à prédominance brachio-faciale et d'une aphasie non fluente (Broca). Patient conscient, T° 37,1 °C.",
         steps: [
@@ -935,30 +935,30 @@
             prompt: "Examen de 1re intention aux urgences",
             revealed: null,
             options: [
-              { text: "Admission en Unité Neuro-Vasculaire (UNV) + TDM cérébrale SANS injection en urgence.", correct: true, fatal: false, explanation: "La TDM cérébrale sans injection est l'examen de 1re intention obligatoire pour éliminer immédiatement une hémorragie intracérébrale avant toute décision de reperfusion (Fiche p. 35)." },
+              { text: "Admission en Unité Neuro-Vasculaire (UNV) + TDM cérébrale SANS injection en urgence.", correct: true, fatal: false, explanation: "La TDM cérébrale sans injection est l'examen de 1re intention obligatoire pour éliminer immédiatement une hémorragie intracérébrale avant toute décision de reperfusion." },
               { text: "Administrer immédiatement de l'Aspirine et une HBPM à dose curative vu la FA, puis faire le scanner.", correct: false, fatal: true, explanation: "Cascade physiopathologique : cliniquement, rien ne distingue formellement un AVC ischémique d'un AVC hémorragique. Anticoaguler avant le scanner risque de transformer un hématome cérébral en hémorragie cataclysmique mortelle." },
-              { text: "Réaliser d'abord un écho-Doppler des TSA et un EEG pour confirmer l'origine ischémique.", correct: false, fatal: false, explanation: "Piège QCM : l'écho-Doppler des TSA, l'EEG, la PL et la radio du crâne ne permettent pas d'écarter un saignement et retardent la fenêtre thérapeutique (Fiche p. 35)." },
-              { text: "Abaisser d'urgence la TA à 120/70 mmHg par un vasodilatateur IV avant le scanner.", correct: false, fatal: false, explanation: "Dans l'AVC ischémique aigu, il faut respecter la poussée tensionnelle pour perfuser la zone de pénombre (seuil de traitement : > 185/110 si thrombolyse, > 220/120 sinon) et ne JAMAIS utiliser de vasodilatateurs en urgence (Fiche p. 36)." }
+              { text: "Réaliser d'abord un écho-Doppler des TSA et un EEG pour confirmer l'origine ischémique.", correct: false, fatal: false, explanation: "Piège QCM : l'écho-Doppler des TSA, l'EEG, la PL et la radio du crâne ne permettent pas d'écarter un saignement et retardent la fenêtre thérapeutique." },
+              { text: "Abaisser d'urgence la TA à 120/70 mmHg par un vasodilatateur IV avant le scanner.", correct: false, fatal: false, explanation: "Dans l'AVC ischémique aigu, il faut respecter la poussée tensionnelle pour perfuser la zone de pénombre (seuil de traitement : > 185/110 si thrombolyse, > 220/120 sinon) et ne JAMAIS utiliser de vasodilatateurs en urgence." }
             ]
           },
           {
             prompt: "Interprétation & Conduite urgente",
             revealed: "La TDM cérébrale sans injection réalisée à H2h30 est strictement normale (pas d'hyperdensité hémorragique, pas d'hypodensité constituée). Bilan d'hémostase normal, plaquettes 240 000/mm³.",
             options: [
-              { text: "Une TDM normale < 6 h n'élimine pas un AVC ischémique → Thrombolyse IV (rt-PA / Altéplase 0,9 mg/kg) car délai ≤ 4h30, NIHSS 4–24 et TA ≤ 185/110 mmHg.", correct: true, fatal: false, explanation: "Dans les 6 premières heures, le scanner est souvent normal (hypodensité franche à 48–72 h). À 2h30 avec NIHSS 14 et TA 175/95 (≤ 185/110), la thrombolyse IV est formellement indiquée (+ thrombectomie mécanique jusqu'à 6 h si occlusion proximale de l'ACM, Fiches p. 35–36)." },
-              { text: "Écarter l'AVC ischémique puisque le scanner est normal et surveiller 48 heures.", correct: false, fatal: false, explanation: "Piège absolu : un scanner normal dans les 6 premières heures n'élimine JAMAIS un AVC ischémique. Attendre fait perdre la fenêtre de 4h30 ('Time is brain', Fiche p. 35)." },
-              { text: "Contre-indiquer la thrombolyse car la TA est à 175/95 mmHg.", correct: false, fatal: false, explanation: "Le seuil de contre-indication tensionnelle à la thrombolyse est > 185/110 mmHg. À 175/95 mmHg, le patient est parfaitement éligible (Fiche p. 36)." },
-              { text: "Débuter une corticothérapie IV pour prévenir l'œdème cérébral cytotoxique.", correct: false, fatal: true, explanation: "Les corticoïdes sont inefficaces et délétères dans l'œdème cytotoxique de l'AVC. En cas d'infarctus sylvien malin avec engagement (< 48 h), le recours est l'hémicraniectomie décompressive (Fiche p. 36)." }
+              { text: "Une TDM normale < 6 h n'élimine pas un AVC ischémique → Thrombolyse IV (rt-PA / Altéplase 0,9 mg/kg) car délai ≤ 4h30, NIHSS 4–24 et TA ≤ 185/110 mmHg.", correct: true, fatal: false, explanation: "Dans les 6 premières heures, le scanner est souvent normal (hypodensité franche à 48–72 h). À 2h30 avec NIHSS 14 et TA 175/95 (≤ 185/110), la thrombolyse IV est formellement indiquée (+ thrombectomie mécanique jusqu'à 6 h si occlusion proximale de l'ACM)." },
+              { text: "Écarter l'AVC ischémique puisque le scanner est normal et surveiller 48 heures.", correct: false, fatal: false, explanation: "Piège absolu : un scanner normal dans les 6 premières heures n'élimine JAMAIS un AVC ischémique. Attendre fait perdre la fenêtre de 4h30 ('Time is brain')." },
+              { text: "Contre-indiquer la thrombolyse car la TA est à 175/95 mmHg.", correct: false, fatal: false, explanation: "Le seuil de contre-indication tensionnelle à la thrombolyse est > 185/110 mmHg. À 175/95 mmHg, le patient est parfaitement éligible." },
+              { text: "Débuter une corticothérapie IV pour prévenir l'œdème cérébral cytotoxique.", correct: false, fatal: true, explanation: "Les corticoïdes sont inefficaces et délétères dans l'œdème cytotoxique de l'AVC. En cas d'infarctus sylvien malin avec engagement (< 48 h), le recours est l'hémicraniectomie décompressive." }
             ]
           },
           {
             prompt: "Prévention secondaire à distance de la phase aiguë",
             revealed: null,
             options: [
-              { text: "Anticoagulants oraux (AVK ou AOD) pour la fibrillation atriale + statine (LDL < 0,55 g/L) + contrôle TA (< 130/80 mmHg).", correct: true, fatal: false, explanation: "Devant un AVC ischémique cardio-embolique sur FA, la prévention secondaire repose impérativement sur les anticoagulants oraux (AVK/AOD), associés au contrôle strict des FDRCV (Fiche p. 36)." },
-              { text: "Prescrire de l'Aspirine seule à vie comme traitement antithrombotique de fond.", correct: false, fatal: true, explanation: "Piège majeur de QCM : en cas de fibrillation atriale, l'aspirine ne protège pas contre les récidives cardio-emboliques d'AVC ; l'anticoagulation orale est obligatoire (Fiche p. 36)." },
+              { text: "Anticoagulants oraux (AVK ou AOD) pour la fibrillation atriale + statine (LDL < 0,55 g/L) + contrôle TA (< 130/80 mmHg).", correct: true, fatal: false, explanation: "Devant un AVC ischémique cardio-embolique sur FA, la prévention secondaire repose impérativement sur les anticoagulants oraux (AVK/AOD), associés au contrôle strict des FDRCV." },
+              { text: "Prescrire de l'Aspirine seule à vie comme traitement antithrombotique de fond.", correct: false, fatal: true, explanation: "Piège majeur de QCM : en cas de fibrillation atriale, l'aspirine ne protège pas contre les récidives cardio-emboliques d'AVC ; l'anticoagulation orale est obligatoire." },
               { text: "Aucun antithrombotique au long cours pour éviter toute transformation hémorragique.", correct: false, fatal: false, explanation: "Sans anticoagulation sur FA, le risque de récidive d'AVC ischémique majeur est très élevé." },
-              { text: "Prescrire des anticoagulants à dose préventive uniquement chez les sujets sains en prévention primaire.", correct: false, fatal: false, explanation: "Piège QCM : jamais d'anticoagulants à dose préventive en prévention primaire (Fiche p. 36)." }
+              { text: "Prescrire des anticoagulants à dose préventive uniquement chez les sujets sains en prévention primaire.", correct: false, fatal: false, explanation: "Piège QCM : jamais d'anticoagulants à dose préventive en prévention primaire." }
             ]
           }
         ],
@@ -977,7 +977,7 @@
         urgency: "URGENCE VITALE",
         urgencyType: "vital",
         title: "AVC Hémorragique Aigu",
-        ref: "Fiches p. 35–36",
+        ref: "",
         vitals: ["Délai : 1h30", "TA : 210/115 mmHg", "GCS : 12", "Hémiplégie G"],
         vignette: "Homme de 69 ans, HTA chronique mal suivie. Brutalement : céphalées, vomissements, hémiplégie gauche proportionnelle et obnubilation (GCS 12). La TDM cérébrale sans injection faite immédiatement montre une hyperdensité spontanée profonde capsulo-lenticulaire droite.",
         steps: [
@@ -985,30 +985,30 @@
             prompt: "Interprétation & Objectif tensionnel immédiat",
             revealed: null,
             options: [
-              { text: "AVC hémorragique profond hypertensif confirmé d'emblée → Abaisser prudemment la TA sous 140/90 mmHg (Nicardipine ou Labétalol IV).", correct: true, fatal: false, explanation: "Contrairement à l'AVC ischémique, l'hémorragie est confirmée immédiatement au scanner sans injection (hyperdensité spontanée, pas besoin d'attendre 72 h) et impose d'abaisser la TA < 140/90 mmHg pour stopper l'expansion de l'hématome (Fiche p. 36)." },
-              { text: "Respecter la tension à 210/115 mmHg tant qu'elle reste sous 220/120 mmHg.", correct: false, fatal: true, explanation: "Cascade physiopathologique : le seuil de 220/120 concerne l'AVC ISCHÉMIQUE non thrombolysé ! Dans un AVC hémorragique, laisser la TA à 210/115 entretient le saignement actif, fait grossir l'hématome et précipite l'engagement cérébral (Fiche p. 36)." },
-              { text: "Attendre 72 heures pour confirmer le diagnostic par un second scanner.", correct: false, fatal: false, explanation: "Piège QCM : l'attente de 48–72 h pour voir une hypodensité franche concerne l'infarctus ischémique, jamais l'hémorragie qui est hyperdense dès la 1re minute (Fiche p. 36)." },
-              { text: "Débuter une thrombolyse IV ou une anticoagulation par HBPM.", correct: false, fatal: true, explanation: "L'hémorragie intracrânienne est la contre-indication absolue n°1 à la thrombolyse, à l'aspirine et aux HBPM (Fiche p. 36)." }
+              { text: "AVC hémorragique profond hypertensif confirmé d'emblée → Abaisser prudemment la TA sous 140/90 mmHg (Nicardipine ou Labétalol IV).", correct: true, fatal: false, explanation: "Contrairement à l'AVC ischémique, l'hémorragie est confirmée immédiatement au scanner sans injection (hyperdensité spontanée, pas besoin d'attendre 72 h) et impose d'abaisser la TA < 140/90 mmHg pour stopper l'expansion de l'hématome." },
+              { text: "Respecter la tension à 210/115 mmHg tant qu'elle reste sous 220/120 mmHg.", correct: false, fatal: true, explanation: "Cascade physiopathologique : le seuil de 220/120 concerne l'AVC ISCHÉMIQUE non thrombolysé ! Dans un AVC hémorragique, laisser la TA à 210/115 entretient le saignement actif, fait grossir l'hématome et précipite l'engagement cérébral." },
+              { text: "Attendre 72 heures pour confirmer le diagnostic par un second scanner.", correct: false, fatal: false, explanation: "Piège QCM : l'attente de 48–72 h pour voir une hypodensité franche concerne l'infarctus ischémique, jamais l'hémorragie qui est hyperdense dès la 1re minute." },
+              { text: "Débuter une thrombolyse IV ou une anticoagulation par HBPM.", correct: false, fatal: true, explanation: "L'hémorragie intracrânienne est la contre-indication absolue n°1 à la thrombolyse, à l'aspirine et aux HBPM." }
             ]
           },
           {
             prompt: "Prise en charge de l'œdème cérébral dans les 48 premières heures",
             revealed: null,
             options: [
-              { text: "Traitement majoritairement médical + osmothérapie anti-œdémateuse par Mannitol IV si signes d'œdème/HIC.", correct: true, fatal: false, explanation: "Dans l'AVC hémorragique, le traitement est majoritairement médical (jamais exclusivement chirurgical) et le traitement anti-œdémateux des 48 premières heures repose sur le Mannitol IV (Fiche p. 36)." },
-              { text: "Prescrire des corticoïdes IV à forte dose et du Furosémide IV pour assécher l'œdème.", correct: false, fatal: true, explanation: "Piège formel de QCM : dans l'AVC hémorragique, on ne prescrit JAMAIS de corticoïdes (inefficaces, risque infectieux/hyperglycémique), ni de furosémide, ni d'aspirine, ni d'HBPM (Fiche p. 36)." },
-              { text: "Évacuation chirurgicale systématique de tout hématome capsulo-lenticulaire profond.", correct: false, fatal: false, explanation: "La prise en charge de l'AVC hémorragique n'est jamais exclusivement chirurgicale ; les hématomes profonds relèvent surtout du traitement médical (la chirurgie se discute surtout en cas d'hémorragie cérébelleuse menaçant le tronc cérébral, Fiche p. 36)." },
-              { text: "Perfusion de sérum glucosé pour maintenir la volémie.", correct: false, fatal: false, explanation: "Les solutés hypotoniques (glucosé) aggravent l'œdème cérébral et l'hyperglycémie est un facteur de mauvais pronostic (Fiches p. 16, 35)." }
+              { text: "Traitement majoritairement médical + osmothérapie anti-œdémateuse par Mannitol IV si signes d'œdème/HIC.", correct: true, fatal: false, explanation: "Dans l'AVC hémorragique, le traitement est majoritairement médical (jamais exclusivement chirurgical) et le traitement anti-œdémateux des 48 premières heures repose sur le Mannitol IV." },
+              { text: "Prescrire des corticoïdes IV à forte dose et du Furosémide IV pour assécher l'œdème.", correct: false, fatal: true, explanation: "Piège formel de QCM : dans l'AVC hémorragique, on ne prescrit JAMAIS de corticoïdes (inefficaces, risque infectieux/hyperglycémique), ni de furosémide, ni d'aspirine, ni d'HBPM." },
+              { text: "Évacuation chirurgicale systématique de tout hématome capsulo-lenticulaire profond.", correct: false, fatal: false, explanation: "La prise en charge de l'AVC hémorragique n'est jamais exclusivement chirurgicale ; les hématomes profonds relèvent surtout du traitement médical (la chirurgie se discute surtout en cas d'hémorragie cérébelleuse menaçant le tronc cérébral)." },
+              { text: "Perfusion de sérum glucosé pour maintenir la volémie.", correct: false, fatal: false, explanation: "Les solutés hypotoniques (glucosé) aggravent l'œdème cérébral et l'hyperglycémie est un facteur de mauvais pronostic." }
             ]
           },
           {
             prompt: "Diagnostic étiologique selon le terrain",
             revealed: null,
             options: [
-              { text: "Chez le sujet âgé hypertendu : lipohyalinose / HTA (hémorragie profonde) ; chez le sujet jeune : penser en priorité à une Malformation Artério-Veineuse (MAV).", correct: true, fatal: false, explanation: "L'HTA est la 1re cause d'hémorragie cérébrale profonde (capsulo-lenticulaire/putamino-caudée) chez le sujet âgé ; chez le sujet jeune, la MAV est la cause classique à rechercher (Fiche p. 36)." },
-              { text: "La MAV et les cavernomes sont avant tout des causes fréquentes d'AVC ischémique du sujet jeune.", correct: false, fatal: false, explanation: "Piège QCM : les MAV, angiomes et cavernomes donnent des hémorragies cérébrales/méningées, jamais des AVC ischémiques (Fiche p. 34)." },
-              { text: "En cas d'hémorragie cérébelleuse, il n'y a aucun risque de compression du tronc cérébral.", correct: false, fatal: false, explanation: "Piège : l'hémorragie cérébelleuse menace directement de comprimer le tronc cérébral et le V4 (hydrocéphalie aiguë / engagement amygdalien, Fiche p. 36)." },
-              { text: "Une hémorragie cérébrale est moins fréquente qu'une thrombose veineuse cérébrale (TVC).", correct: false, fatal: false, explanation: "Répartition exacte : ischémique ~80 %, hémorragique ~20 %, et la TVC est la forme la plus rare (traitée par anticoagulation, Fiches p. 34, 36)." }
+              { text: "Chez le sujet âgé hypertendu : lipohyalinose / HTA (hémorragie profonde) ; chez le sujet jeune : penser en priorité à une Malformation Artério-Veineuse (MAV).", correct: true, fatal: false, explanation: "L'HTA est la 1re cause d'hémorragie cérébrale profonde (capsulo-lenticulaire/putamino-caudée) chez le sujet âgé ; chez le sujet jeune, la MAV est la cause classique à rechercher." },
+              { text: "La MAV et les cavernomes sont avant tout des causes fréquentes d'AVC ischémique du sujet jeune.", correct: false, fatal: false, explanation: "Piège QCM : les MAV, angiomes et cavernomes donnent des hémorragies cérébrales/méningées, jamais des AVC ischémiques." },
+              { text: "En cas d'hémorragie cérébelleuse, il n'y a aucun risque de compression du tronc cérébral.", correct: false, fatal: false, explanation: "Piège : l'hémorragie cérébelleuse menace directement de comprimer le tronc cérébral et le V4 (hydrocéphalie aiguë / engagement amygdalien)." },
+              { text: "Une hémorragie cérébrale est moins fréquente qu'une thrombose veineuse cérébrale (TVC).", correct: false, fatal: false, explanation: "Répartition exacte : ischémique ~80 %, hémorragique ~20 %, et la TVC est la forme la plus rare (traitée par anticoagulation)." }
             ]
           }
         ],
@@ -1027,7 +1027,7 @@
         urgency: "URGENCE VITALE",
         urgencyType: "vital",
         title: "HIC Décompensée & Empyème ORL (Piège PL)",
-        ref: "Fiches p. 14–16, 64–66",
+        ref: "",
         vitals: ["T° : 39,3 °C", "GCS : 11", "Mydriase G aréactive", "Hémiplégie D + Aphasie"],
         vignette: "Jeune homme de 23 ans, mastoïdite gauche négligée (tuméfaction rétro-auriculaire douloureuse). Arrive fébrile à 39,3 °C avec céphalées violentes, raideur méningée, hémiplégie droite, aphasie et mydriase unilatérale aréactive gauche.",
         steps: [
@@ -1035,8 +1035,8 @@
             prompt: "Geste immédiat — Le piège mortel de la garde",
             revealed: null,
             options: [
-              { text: "Ponction lombaire (PL) immédiate en asepsie stricte car fièvre + raideur méningée = méningite.", correct: false, fatal: true, explanation: "Cascade physiopathologique FATALE : anisocorie (mydriase gauche) + signes focaux (hémiplégie droite + aphasie) = HIC avec engagement temporal gauche ! Faire une PL crée un appel de pression vers le bas et provoque un engagement mortel. La PL est FORMELLEMENT INTERDITE avant TDM (Fiches p. 16, 65, 66)." },
-              { text: "TDM cérébrale en urgence AVANT toute ponction lombaire + prélèvements (hémocultures) et mesures anti-HIC (tête à 30°).", correct: true, fatal: false, explanation: "Règle d'or absolue : devant fièvre + raideur méningée associés à une anisocorie, un déficit focal ou un trouble de conscience → TDM cérébrale en urgence en 1re intention, JAMAIS de PL d'emblée (Fiches p. 16, 65, 66)." },
+              { text: "Ponction lombaire (PL) immédiate en asepsie stricte car fièvre + raideur méningée = méningite.", correct: false, fatal: true, explanation: "Cascade physiopathologique FATALE : anisocorie (mydriase gauche) + signes focaux (hémiplégie droite + aphasie) = HIC avec engagement temporal gauche ! Faire une PL crée un appel de pression vers le bas et provoque un engagement mortel. La PL est FORMELLEMENT INTERDITE avant TDM." },
+              { text: "TDM cérébrale en urgence AVANT toute ponction lombaire + prélèvements (hémocultures) et mesures anti-HIC (tête à 30°).", correct: true, fatal: false, explanation: "Règle d'or absolue : devant fièvre + raideur méningée associés à une anisocorie, un déficit focal ou un trouble de conscience → TDM cérébrale en urgence en 1re intention, JAMAIS de PL d'emblée." },
               { text: "Faire un fond d'œil d'abord : s'il est normal, on peut faire la ponction lombaire sans scanner.", correct: false, fatal: false, explanation: "Piège : un fond d'œil normal n'élimine pas une HIC aiguë et n'autorise jamais une PL devant une anisocorie et une hémiplégie." },
               { text: "Attendre la baisse de la fièvre sous paracétamol pour réévaluer la vigilance.", correct: false, fatal: false, explanation: "L'engagement temporal est une urgence vitale immédiate ; tout retard expose à la compression du tronc cérébral." }
             ]
@@ -1045,20 +1045,20 @@
             prompt: "Diagnostic & Traitement étiologique",
             revealed: "La TDM cérébrale injectée montre une collection extra-parenchymateuse hypodense hémisphérique gauche à paroi prenant le contraste avec important effet de masse. Pas de lésion en cocarde intraparenchymateuse.",
             options: [
-              { text: "Empyème sous-dural intracrânien (contamination par contiguïté ORL) → Urgence médico-chirurgicale : évacuation par volet osseux (craniotomie) + antibiothérapie IV adaptée + antiépileptiques.", correct: true, fatal: false, explanation: "Image extra-parenchymateuse hypodense à paroi rehaussée dans un contexte ORL (mastoïdite/sinusite) = empyème intracrânien. Traitement : volet osseux (craniotomie, préférée au trou de trépan) + ATB IV + antiépileptiques (Fiches p. 64–66)." },
-              { text: "Antibiothérapie IV seule à fortes doses sans geste chirurgical.", correct: false, fatal: true, explanation: "Piège formel de QCM : JAMAIS d'antibiothérapie seule devant un empyème intracrânien ; le pus collecté sous tension comprime le cerveau et diffuse rapidement → évacuation chirurgicale obligatoire (Fiche p. 65)." },
-              { text: "Abcès cérébral intraparenchymateux à traiter par ponction stéréotaxique.", correct: false, fatal: false, explanation: "L'abcès est intra-parenchymateux avec image en cocarde (anneau hyperdense + œdème) et se traite par trépano-ponction (+ ATB après prélèvements). Ici la collection est extra-parenchymateuse = empyème (Fiches p. 64–66)." },
-              { text: "Kyste hydatique cérébral à traiter par ponction-aspiration.", correct: false, fatal: false, explanation: "Le kyste hydatique a une paroi fine sans œdème péri-lésionnel, ne donne pas ce tableau ORL fébrile aigu et ne doit JAMAIS être ponctionné (exérèse par hydropulsion sans effondrement, Fiche p. 66)." }
+              { text: "Empyème sous-dural intracrânien (contamination par contiguïté ORL) → Urgence médico-chirurgicale : évacuation par volet osseux (craniotomie) + antibiothérapie IV adaptée + antiépileptiques.", correct: true, fatal: false, explanation: "Image extra-parenchymateuse hypodense à paroi rehaussée dans un contexte ORL (mastoïdite/sinusite) = empyème intracrânien. Traitement : volet osseux (craniotomie, préférée au trou de trépan) + ATB IV + antiépileptiques." },
+              { text: "Antibiothérapie IV seule à fortes doses sans geste chirurgical.", correct: false, fatal: true, explanation: "Piège formel de QCM : JAMAIS d'antibiothérapie seule devant un empyème intracrânien ; le pus collecté sous tension comprime le cerveau et diffuse rapidement → évacuation chirurgicale obligatoire." },
+              { text: "Abcès cérébral intraparenchymateux à traiter par ponction stéréotaxique.", correct: false, fatal: false, explanation: "L'abcès est intra-parenchymateux avec image en cocarde (anneau hyperdense + œdème) et se traite par trépano-ponction (+ ATB après prélèvements). Ici la collection est extra-parenchymateuse = empyème." },
+              { text: "Kyste hydatique cérébral à traiter par ponction-aspiration.", correct: false, fatal: false, explanation: "Le kyste hydatique a une paroi fine sans œdème péri-lésionnel, ne donne pas ce tableau ORL fébrile aigu et ne doit JAMAIS être ponctionné (exérèse par hydropulsion sans effondrement)." }
             ]
           },
           {
             prompt: "Physiopathologie de l'HIC & Réanimation",
             revealed: null,
             options: [
-              { text: "Osmothérapie par Sérum salé hypertonique (ou Mannitol) + maintien de la PAM (PPC = PAM − PIC) ; la PaCO2 étant un puissant vasodilatateur cérébral, éviter toute hypercapnie.", correct: true, fatal: false, explanation: "Rappels clés d'HIC : PPC = PAM − PIC, PaCO2 = puissant vasodilatateur cérébral (jamais vasoconstricteur), osmothérapie par SSH/Mannitol, tête à 30° et zéro sérum glucosé (Fiches p. 14, 16)." },
-              { text: "Sérum glucosé IV pour corriger l'état fébrile et vasodilatation périphérique pour faire baisser la PAM.", correct: false, fatal: true, explanation: "Double erreur critique : le sérum glucosé aggrave l'œdème cérébral, et abaisser la PAM effondre le débit sanguin cérébral (Fiches p. 14, 16)." },
-              { text: "En cas d'HIC, la phase de compensation de la courbe de Langfitt correspond au réflexe de Cushing.", correct: false, fatal: false, explanation: "Piège QCM : la phase de compensation (Monro-Kellie : baisse LCR + volume veineux) précède l'HIC ; le réflexe de Cushing est un signe de DÉCOMPENSATION (engagement amygdalien, Fiches p. 14–15)." },
-              { text: "La diplopie horizontale par paralysie du nerf VI dans l'HIC a une forte valeur localisatrice tumorale.", correct: false, fatal: false, explanation: "Piège QCM : la paralysie du VI dans l'HIC est sans valeur localisatrice (compression mécanique du nerf VI dans le canal de Dorello, Fiche p. 14)." }
+              { text: "Osmothérapie par Sérum salé hypertonique (ou Mannitol) + maintien de la PAM (PPC = PAM − PIC) ; la PaCO2 étant un puissant vasodilatateur cérébral, éviter toute hypercapnie.", correct: true, fatal: false, explanation: "Rappels clés d'HIC : PPC = PAM − PIC, PaCO2 = puissant vasodilatateur cérébral (jamais vasoconstricteur), osmothérapie par SSH/Mannitol, tête à 30° et zéro sérum glucosé." },
+              { text: "Sérum glucosé IV pour corriger l'état fébrile et vasodilatation périphérique pour faire baisser la PAM.", correct: false, fatal: true, explanation: "Double erreur critique : le sérum glucosé aggrave l'œdème cérébral, et abaisser la PAM effondre le débit sanguin cérébral." },
+              { text: "En cas d'HIC, la phase de compensation de la courbe de Langfitt correspond au réflexe de Cushing.", correct: false, fatal: false, explanation: "Piège QCM : la phase de compensation (Monro-Kellie : baisse LCR + volume veineux) précède l'HIC ; le réflexe de Cushing est un signe de DÉCOMPENSATION (engagement amygdalien)." },
+              { text: "La diplopie horizontale par paralysie du nerf VI dans l'HIC a une forte valeur localisatrice tumorale.", correct: false, fatal: false, explanation: "Piège QCM : la paralysie du VI dans l'HIC est sans valeur localisatrice (compression mécanique du nerf VI dans le canal de Dorello)." }
             ]
           }
         ],
@@ -1077,7 +1077,7 @@
         urgency: "URGENCE VITALE",
         urgencyType: "vital",
         title: "Crise Myasthénique vs Cholinergique",
-        ref: "Fiches p. 9–10",
+        ref: "",
         vitals: ["CV : 13 mL/kg", "FC : 112 bpm", "T° : 38,6 °C", "Toux inefficace"],
         vignette: "Femme de 31 ans suivie pour myasthénie auto-immune (anti-RACh+) sous Mestinon. Au décours d'une infection bronchique fébrile : aggravation majeure de la faiblesse, dysphagie avec fausses routes, encombrement bronchique, orthopnée et Capacité Vitale (CV) = 13 mL/kg. Absence de bradycardie, de diarrhée, d'hypersalivation et de fasciculations.",
         steps: [
@@ -1085,30 +1085,30 @@
             prompt: "Reconnaître le type de crise & Décision immédiate",
             revealed: null,
             options: [
-              { text: "Crise myasthénique déclenchée par l'infection → Transfert en réanimation, arrêt alimentaire (sonde gastrique), intubation et ventilation mécanique (CV < 15 mL/kg).", correct: true, fatal: false, explanation: "Absence de signes muscariniques/nicotiniques + facteur infectieux = crise myasthénique. Dès CV < 15–20 mL/kg → réanimation ; si CV < 15 mL/kg → intubation et ventilation mécanique + arrêt de toute alimentation orale (Fiche p. 9)." },
-              { text: "Injecter une benzodiazépine IV (Diazépam) pour calmer la dyspnée anxieuse et surveiller aux urgences.", correct: false, fatal: true, explanation: "Cascade physiopathologique FATALE : les benzodiazépines (comme le phénobarbital, les aminosides, les bêtabloquants et le magnésium IV) sont FORMELLEMENT CONTRE-INDIQUÉES dans la myasthénie : elles dépriment la commande respiratoire et aggravent brutalement l'asphyxie (Fiche p. 10)." },
-              { text: "Diagnostiquer une crise cholinergique et injecter uniquement de l'Atropine sans avis réanimatoire.", correct: false, fatal: false, explanation: "La crise cholinergique associe un surdosage en anticholinestérasiques avec syndrome muscarinique (bradycardie, sueurs, diarrhée, hypersalivation, bronchorrhée) et nicotinique (fasciculations), tous absents ici (Fiche p. 9)." },
-              { text: "Poursuivre l'alimentation orale fractionnée et prescrire des exercices respiratoires intenses.", correct: false, fatal: false, explanation: "Risque immédiat de pneumopathie d'inhalation sur dysphagie/fausses routes ; arrêt alimentaire strict + sonde gastrique obligatoires (Fiche p. 9)." }
+              { text: "Crise myasthénique déclenchée par l'infection → Transfert en réanimation, arrêt alimentaire (sonde gastrique), intubation et ventilation mécanique (CV < 15 mL/kg).", correct: true, fatal: false, explanation: "Absence de signes muscariniques/nicotiniques + facteur infectieux = crise myasthénique. Dès CV < 15–20 mL/kg → réanimation ; si CV < 15 mL/kg → intubation et ventilation mécanique + arrêt de toute alimentation orale." },
+              { text: "Injecter une benzodiazépine IV (Diazépam) pour calmer la dyspnée anxieuse et surveiller aux urgences.", correct: false, fatal: true, explanation: "Cascade physiopathologique FATALE : les benzodiazépines (comme le phénobarbital, les aminosides, les bêtabloquants et le magnésium IV) sont FORMELLEMENT CONTRE-INDIQUÉES dans la myasthénie : elles dépriment la commande respiratoire et aggravent brutalement l'asphyxie." },
+              { text: "Diagnostiquer une crise cholinergique et injecter uniquement de l'Atropine sans avis réanimatoire.", correct: false, fatal: false, explanation: "La crise cholinergique associe un surdosage en anticholinestérasiques avec syndrome muscarinique (bradycardie, sueurs, diarrhée, hypersalivation, bronchorrhée) et nicotinique (fasciculations), tous absents ici." },
+              { text: "Poursuivre l'alimentation orale fractionnée et prescrire des exercices respiratoires intenses.", correct: false, fatal: false, explanation: "Risque immédiat de pneumopathie d'inhalation sur dysphagie/fausses routes ; arrêt alimentaire strict + sonde gastrique obligatoires." }
             ]
           },
           {
             prompt: "Traitement spécifique de la crise & Antibiothérapie",
             revealed: null,
             options: [
-              { text: "Traitement d'action rapide par Immunoglobulines IV (2 g/kg sur 2–5 j) ou Échanges plasmatiques (3–5 séances) + traiter l'infection par un antibiotique autorisé.", correct: true, fatal: false, explanation: "En crise myasthénique, seuls les IgIV et les échanges plasmatiques agissent rapidement pour épurer/neutraliser les auto-anticorps, associés au traitement du facteur déclenchant infectieux (Fiche p. 9)." },
-              { text: "Prescrire un aminoside (Gentamicine) ou une tétracycline pour traiter rapidement l'infection bronchique.", correct: false, fatal: true, explanation: "Cascade physiopathologique FATALE : les aminosides, la colistine et les tétracyclines bloquent directement la transmission neuromusculaire présynaptique et précipitent l'aggravation mortelle de la crise (Fiche p. 10)." },
-              { text: "Débuter l'Azathioprine (Imurel) comme traitement d'urgence pour lever la crise en 48 h.", correct: false, fatal: false, explanation: "Piège QCM : l'Azathioprine est un immunosuppresseur de fond à effet retardé (latence de 3 à 6 mois) totalement inutile en crise aiguë (Fiche p. 10)." },
-              { text: "Réaliser une thymectomie en extrême urgence cette nuit.", correct: false, fatal: false, explanation: "La thymectomie se fait à froid sur patient stabilisé (thymome ou sujet < 40 ans généralisé) et son amélioration est retardée de 12 à 18 mois (Fiche p. 10)." }
+              { text: "Traitement d'action rapide par Immunoglobulines IV (2 g/kg sur 2–5 j) ou Échanges plasmatiques (3–5 séances) + traiter l'infection par un antibiotique autorisé.", correct: true, fatal: false, explanation: "En crise myasthénique, seuls les IgIV et les échanges plasmatiques agissent rapidement pour épurer/neutraliser les auto-anticorps, associés au traitement du facteur déclenchant infectieux." },
+              { text: "Prescrire un aminoside (Gentamicine) ou une tétracycline pour traiter rapidement l'infection bronchique.", correct: false, fatal: true, explanation: "Cascade physiopathologique FATALE : les aminosides, la colistine et les tétracyclines bloquent directement la transmission neuromusculaire présynaptique et précipitent l'aggravation mortelle de la crise." },
+              { text: "Débuter l'Azathioprine (Imurel) comme traitement d'urgence pour lever la crise en 48 h.", correct: false, fatal: false, explanation: "Piège QCM : l'Azathioprine est un immunosuppresseur de fond à effet retardé (latence de 3 à 6 mois) totalement inutile en crise aiguë." },
+              { text: "Réaliser une thymectomie en extrême urgence cette nuit.", correct: false, fatal: false, explanation: "La thymectomie se fait à froid sur patient stabilisé (thymome ou sujet < 40 ans généralisé) et son amélioration est retardée de 12 à 18 mois." }
             ]
           },
           {
             prompt: "Conduite à tenir si un doute persiste entre crise myasthénique et crise cholinergique",
             revealed: null,
             options: [
-              { text: "Hospitaliser en réanimation (ventilation assistée si besoin) et interrompre les anticholinestérasiques pendant 72 heures pour observer l'évolution.", correct: true, fatal: false, explanation: "Règle d'or QCM : en cas de doute, réanimation + fenêtre d'arrêt des anticholinestérasiques de 72 h (amélioration = crise cholinergique ; persistance/aggravation = crise myasthénique, Fiche p. 9)." },
-              { text: "Injecter de la Prostigmine ou du Tensilon IV pour trancher rapidement le diagnostic.", correct: false, fatal: true, explanation: "Cascade physiopathologique : si le patient est en crise cholinergique (excès d'ACh), injecter un anticholinestérasique aggrave brutalement le bloc dépolarisant et la bronchorrhée/bradycardie (ne JAMAIS injecter Prostigmine/Tensilon en crise cholinergique, Fiche p. 9)." },
-              { text: "Contre-indiquer formellement l'Atropine car elle provoque une détresse respiratoire chez le myasthénique.", correct: false, fatal: false, explanation: "Piège QCM : l'Atropine ne provoque PAS de détresse respiratoire et n'est pas contre-indiquée ; c'est même l'antidote muscarinique de la crise cholinergique (Fiches p. 9–10)." },
-              { text: "Faire une ponction lombaire pour doser les anticorps anti-RACh dans le LCR.", correct: false, fatal: false, explanation: "Piège QCM : les anticorps anti-RACh se dosent exclusivement dans le SÉRUM, JAMAIS dans le LCR (Fiche p. 8)." }
+              { text: "Hospitaliser en réanimation (ventilation assistée si besoin) et interrompre les anticholinestérasiques pendant 72 heures pour observer l'évolution.", correct: true, fatal: false, explanation: "Règle d'or QCM : en cas de doute, réanimation + fenêtre d'arrêt des anticholinestérasiques de 72 h (amélioration = crise cholinergique ; persistance/aggravation = crise myasthénique)." },
+              { text: "Injecter de la Prostigmine ou du Tensilon IV pour trancher rapidement le diagnostic.", correct: false, fatal: true, explanation: "Cascade physiopathologique : si le patient est en crise cholinergique (excès d'ACh), injecter un anticholinestérasique aggrave brutalement le bloc dépolarisant et la bronchorrhée/bradycardie (ne JAMAIS injecter Prostigmine/Tensilon en crise cholinergique)." },
+              { text: "Contre-indiquer formellement l'Atropine car elle provoque une détresse respiratoire chez le myasthénique.", correct: false, fatal: false, explanation: "Piège QCM : l'Atropine ne provoque PAS de détresse respiratoire et n'est pas contre-indiquée ; c'est même l'antidote muscarinique de la crise cholinergique." },
+              { text: "Faire une ponction lombaire pour doser les anticorps anti-RACh dans le LCR.", correct: false, fatal: false, explanation: "Piège QCM : les anticorps anti-RACh se dosent exclusivement dans le SÉRUM, JAMAIS dans le LCR." }
             ]
           }
         ],
@@ -1127,7 +1127,7 @@
         urgency: "URGENCE VITALE",
         urgencyType: "vital",
         title: "État de Mal Épileptique (EME)",
-        ref: "Fiches p. 11–13",
+        ref: "",
         vitals: ["Durée : 8 min", "Conscience : Abolie", "SpO2 : 91 %", "Secousses bilatérales"],
         vignette: "Homme de 42 ans amené par la protection civile pour des convulsions tonico-cloniques généralisées persistant depuis 8 minutes sans reprise de conscience. Cyanose péribuccale, morsure latérale de la langue.",
         steps: [
@@ -1135,19 +1135,19 @@
             prompt: "Mesures immédiates & 1re ligne thérapeutique (0–5 min)",
             revealed: null,
             options: [
-              { text: "PLS, libération des voies aériennes, O2, VVP, glycémie capillaire + Benzodiazépine (Clonazépam, Midazolam ou Diazépam), renouvelable 1 fois après 5 min.", correct: true, fatal: false, explanation: "Crise > 5 min = État de Mal Épileptique (urgence vitale). Protocole strict : PLS, O2, VVP, glycémie + 1re ligne par Benzodiazépine (renouvelable 1 fois à 5 min, Fiche p. 13)." },
-              { text: "Maintenir fermement les membres en contention et glisser un abaisse-langue entre les dents pour éviter la morsure.", correct: false, fatal: true, explanation: "Geste dangereux et formellement proscrit : la contention provoque fractures/luxations et mettre un objet entre les dents cause bris dentaires, inhalation et traumatismes buccaux (Fiche p. 13)." },
-              { text: "Attendre 15 minutes avant d'injecter un médicament pour voir si la crise cède spontanément.", correct: false, fatal: false, explanation: "Le seuil d'intervention de l'EME est 5 minutes (et non 15 ou 30 min) : au-delà, le risque de souffrance neuronale et de pharmaco-résistance augmente rapidement (Fiche p. 13)." },
-              { text: "Injecter du Propofol d'emblée avant toute benzodiazépine.", correct: false, fatal: false, explanation: "L'anesthésie générale (Propofol / Thiopental) est la 3e ligne en cas d'échec des 1re et 2e lignes à 30–40 min (Fiche p. 13)." }
+              { text: "PLS, libération des voies aériennes, O2, VVP, glycémie capillaire + Benzodiazépine (Clonazépam, Midazolam ou Diazépam), renouvelable 1 fois après 5 min.", correct: true, fatal: false, explanation: "Crise > 5 min = État de Mal Épileptique (urgence vitale). Protocole strict : PLS, O2, VVP, glycémie + 1re ligne par Benzodiazépine (renouvelable 1 fois à 5 min)." },
+              { text: "Maintenir fermement les membres en contention et glisser un abaisse-langue entre les dents pour éviter la morsure.", correct: false, fatal: true, explanation: "Geste dangereux et formellement proscrit : la contention provoque fractures/luxations et mettre un objet entre les dents cause bris dentaires, inhalation et traumatismes buccaux." },
+              { text: "Attendre 15 minutes avant d'injecter un médicament pour voir si la crise cède spontanément.", correct: false, fatal: false, explanation: "Le seuil d'intervention de l'EME est 5 minutes (et non 15 ou 30 min) : au-delà, le risque de souffrance neuronale et de pharmaco-résistance augmente rapidement." },
+              { text: "Injecter du Propofol d'emblée avant toute benzodiazépine.", correct: false, fatal: false, explanation: "L'anesthésie générale (Propofol / Thiopental) est la 3e ligne en cas d'échec des 1re et 2e lignes à 30–40 min." }
             ]
           },
           {
             prompt: "2e ligne thérapeutique",
             revealed: "Glycémie normale à 1,05 g/L. Malgré 2 injections de Benzodiazépine espacées de 5 minutes, les convulsions persistent à la 15e minute.",
             options: [
-              { text: "Antiépileptique IV longue durée : Valproate de sodium, Phénytoïne, Lévétiracétam ou Phénobarbital.", correct: true, fatal: false, explanation: "Après échec des benzodiazépines (1re ligne), la 2e ligne repose sur un antiépileptique IV de longue durée (Valproate, Phénytoïne, Lévétiracétam ou Phénobarbital, Fiche p. 13)." },
+              { text: "Antiépileptique IV longue durée : Valproate de sodium, Phénytoïne, Lévétiracétam ou Phénobarbital.", correct: true, fatal: false, explanation: "Après échec des benzodiazépines (1re ligne), la 2e ligne repose sur un antiépileptique IV de longue durée (Valproate, Phénytoïne, Lévétiracétam ou Phénobarbital)." },
               { text: "Réitérer une 3e et une 4e injection de Benzodiazépine sans changer de classe.", correct: false, fatal: false, explanation: "Les BZD ne se renouvellent qu'une seule fois après 5 min ; au-delà, l'accumulation majore la dépression respiratoire sans lever un EME résistant." },
-              { text: "Prescrire de la Carbamazépine par voie orale dès que possible.", correct: false, fatal: false, explanation: "La voie orale est impossible en EME et la Carbamazépine n'est pas un antiépileptique IV de 2e ligne (et elle aggrave par ailleurs les absences, Fiches p. 12–13)." },
+              { text: "Prescrire de la Carbamazépine par voie orale dès que possible.", correct: false, fatal: false, explanation: "La voie orale est impossible en EME et la Carbamazépine n'est pas un antiépileptique IV de 2e ligne (et elle aggrave par ailleurs les absences)." },
               { text: "Réaliser un EEG avant d'administrer la 2e ligne pour confirmer le foyer.", correct: false, fatal: false, explanation: "On ne retarde jamais le traitement d'un EME convulsif pour un EEG." }
             ]
           },
@@ -1155,10 +1155,10 @@
             prompt: "3e ligne & Règle grossesse associée en QCM",
             revealed: "À la 35e minute, malgré la 2e ligne IV bien conduite, l'état de mal persiste.",
             options: [
-              { text: "3e ligne : Réanimation, intubation orotrachéale et anesthésie générale (Propofol ou Thiopental). (Et chez une femme enceinte épileptique : ne JAMAIS arrêter le traitement, privilégier Lamotrigine + acide folique toute la grossesse + vit. K le dernier mois).", correct: true, fatal: false, explanation: "Échec à 30–40 min → 3e ligne en réanimation (intubation + Propofol/Thiopental). Rappel QCM grossesse : jamais d'arrêt brutal, éviter la Dépakine (tératogène) → Lamotrigine/Lévétiracétam + folates toute la grossesse + vitamine K uniquement le dernier mois (Fiche p. 13)." },
-              { text: "Chez une femme enceinte épileptique sous Dépakine, interrompre brutalement tout antiépileptique dès le test de grossesse positif.", correct: false, fatal: true, explanation: "Cascade physiopathologique : l'arrêt brutal expose à un EME grave mettant en jeu la vie de la mère et du fœtus (et le risque malformatif existe même sans traitement). Il faut switcher vers la Lamotrigine sans jamais interrompre le traitement (Fiche p. 13)." },
-              { text: "En cas de crise CTCG après un traumatisme crânien, le scanner cérébral est inutile.", correct: false, fatal: false, explanation: "Piège QCM : traumatisme crânien + crise grand mal impose une TDM cérébrale en urgence pour éliminer un hématome intra-parenchymateux (Fiche p. 13)." },
-              { text: "La perte d'urines survient classiquement pendant la phase clonique et s'accompagne d'une amnésie antérograde.", correct: false, fatal: false, explanation: "Double piège QCM : la perte d'urines survient en phase RÉSOLUTIVE (pas clonique) et l'amnésie est RÉTROGRADE (jamais antérograde, Fiche p. 11)." }
+              { text: "3e ligne : Réanimation, intubation orotrachéale et anesthésie générale (Propofol ou Thiopental). (Et chez une femme enceinte épileptique : ne JAMAIS arrêter le traitement, privilégier Lamotrigine + acide folique toute la grossesse + vit. K le dernier mois).", correct: true, fatal: false, explanation: "Échec à 30–40 min → 3e ligne en réanimation (intubation + Propofol/Thiopental). Rappel QCM grossesse : jamais d'arrêt brutal, éviter la Dépakine (tératogène) → Lamotrigine/Lévétiracétam + folates toute la grossesse + vitamine K uniquement le dernier mois." },
+              { text: "Chez une femme enceinte épileptique sous Dépakine, interrompre brutalement tout antiépileptique dès le test de grossesse positif.", correct: false, fatal: true, explanation: "Cascade physiopathologique : l'arrêt brutal expose à un EME grave mettant en jeu la vie de la mère et du fœtus (et le risque malformatif existe même sans traitement). Il faut switcher vers la Lamotrigine sans jamais interrompre le traitement." },
+              { text: "En cas de crise CTCG après un traumatisme crânien, le scanner cérébral est inutile.", correct: false, fatal: false, explanation: "Piège QCM : traumatisme crânien + crise grand mal impose une TDM cérébrale en urgence pour éliminer un hématome intra-parenchymateux." },
+              { text: "La perte d'urines survient classiquement pendant la phase clonique et s'accompagne d'une amnésie antérograde.", correct: false, fatal: false, explanation: "Double piège QCM : la perte d'urines survient en phase RÉSOLUTIVE (pas clonique) et l'amnésie est RÉTROGRADE (jamais antérograde)." }
             ]
           }
         ],
@@ -1177,7 +1177,7 @@
         urgency: "URGENCE VITALE",
         urgencyType: "vital",
         title: "Hémorragie Méningée (HSA — Coup de tonnerre)",
-        ref: "Fiches p. 52–54",
+        ref: "",
         vitals: ["T° : 37,0 °C", "GCS : 14", "PA : 175/100 mmHg", "Paralysie III D"],
         vignette: "Femme de 46 ans, tabagique. Début brutal à l'effort d'une céphalée atroce « en coup de tonnerre », diffuse en casque, non calmée par les vomissements en jet, photophobie, raideur de nuque, strictement apyrétique. À l'examen : ptosis droit + mydriase aréactive droite + strabisme divergent (nerf III).",
         steps: [
@@ -1185,30 +1185,30 @@
             prompt: "Examen clé de 1re intention & Antalgie",
             revealed: null,
             options: [
-              { text: "TDM cérébrale SANS injection en urgence + antalgiques (paracétamol / Pro-Dafalgan) ; la paralysie du III oriente vers un anévrisme de l'artère communicante postérieure / carotide interne.", correct: true, fatal: false, explanation: "Céphalée en coup de tonnerre apyrétique = HSA jusqu'à preuve du contraire. La TDM cérébrale SANS injection est l'examen clé de 1re intention (Fiche p. 53). La paralysie du III est le signe classique d'un anévrisme de la communicante postérieure ou carotide interne supra-clinoïdienne (Fiche p. 52)." },
-              { text: "TDM cérébrale AVEC injection de contraste d'emblée et Aspirine IV pour soulager la céphalée.", correct: false, fatal: true, explanation: "Double piège mortel : (1) L'injection de contraste masque le sang frais dans les espaces sous-arachnoïdiens ; (2) Les salicylés (aspirine) et AINS sont FORMELLEMENT CONTRE-INDIQUÉS car ils majorent le risque de resaignement mortel (Fiches p. 53–54)." },
-              { text: "Ponction lombaire immédiate sans scanner préalable.", correct: false, fatal: false, explanation: "La PL n'est réalisée qu'en 2e intention, UNIQUEMENT si la TDM sans injection est normale malgré une clinique évocatrice (Fiche p. 53)." },
-              { text: "Diagnostiquer une migraine sévère et prescrire un triptan.", correct: false, fatal: false, explanation: "Une céphalée brutale en coup de tonnerre d'emblée maximale avec raideur méningée et paralysie du III impose d'éliminer une HSA en urgence (Fiches p. 23, 52)." }
+              { text: "TDM cérébrale SANS injection en urgence + antalgiques (paracétamol / Pro-Dafalgan) ; la paralysie du III oriente vers un anévrisme de l'artère communicante postérieure / carotide interne.", correct: true, fatal: false, explanation: "Céphalée en coup de tonnerre apyrétique = HSA jusqu'à preuve du contraire. La TDM cérébrale SANS injection est l'examen clé de 1re intention. La paralysie du III est le signe classique d'un anévrisme de la communicante postérieure ou carotide interne supra-clinoïdienne." },
+              { text: "TDM cérébrale AVEC injection de contraste d'emblée et Aspirine IV pour soulager la céphalée.", correct: false, fatal: true, explanation: "Double piège mortel : (1) L'injection de contraste masque le sang frais dans les espaces sous-arachnoïdiens ; (2) Les salicylés (aspirine) et AINS sont FORMELLEMENT CONTRE-INDIQUÉS car ils majorent le risque de resaignement mortel." },
+              { text: "Ponction lombaire immédiate sans scanner préalable.", correct: false, fatal: false, explanation: "La PL n'est réalisée qu'en 2e intention, UNIQUEMENT si la TDM sans injection est normale malgré une clinique évocatrice." },
+              { text: "Diagnostiquer une migraine sévère et prescrire un triptan.", correct: false, fatal: false, explanation: "Une céphalée brutale en coup de tonnerre d'emblée maximale avec raideur méningée et paralysie du III impose d'éliminer une HSA en urgence." }
             ]
           },
           {
             prompt: "Conduite devant une TDM normale & Bilan étiologique",
             revealed: "Hypothèse QCM fréquente : que faire si la TDM sans injection était revenue normale à H4 ? (En pratique, ici la TDM confirme un Fisher III, et l'angio-TDM / artériographie montre un anévrisme sacciforme de la communicante postérieure).",
             options: [
-              { text: "Si TDM normale (20 % des cas) → Ponction lombaire : liquide uniformément rouge dans les 3 tubes, incoagulable, avec xanthochromie ; bilan étiologique par Angio-TDM et Artériographie cérébrale (référence).", correct: true, fatal: false, explanation: "La TDM est normale dans 20 % des HSA → PL indispensable (normale > 12 h élimine l'HSA). L'artériographie cérébrale est l'examen de référence diagnostique et thérapeutique (jamais contre-indiquée, Fiche p. 53)." },
-              { text: "Une TDM sans injection normale élimine formellement le diagnostic d'hémorragie méningée.", correct: false, fatal: false, explanation: "Piège QCM : la TDM peut être normale dans 20 % des cas (hémorragie discrète ou tardive > 5–8 j) (Fiche p. 53)." },
-              { text: "L'artériographie cérébrale est contre-indiquée à la phase aiguë par risque de rupture.", correct: false, fatal: false, explanation: "Piège QCM : l'artériographie étudie les 4 axes et le polygone de Willis à visée diagnostique et endovasculaire ; elle n'est jamais contre-indiquée (Fiche p. 53)." },
-              { text: "L'anévrisme intracrânien est une cause rare d'HSA et siège surtout dans le territoire vertébro-basilaire.", correct: false, fatal: false, explanation: "L'anévrisme sacciforme représente 80–85 % des HSA et siège à 80 % dans le territoire carotidien antérieur (Fiche p. 52)." }
+              { text: "Si TDM normale (20 % des cas) → Ponction lombaire : liquide uniformément rouge dans les 3 tubes, incoagulable, avec xanthochromie ; bilan étiologique par Angio-TDM et Artériographie cérébrale (référence).", correct: true, fatal: false, explanation: "La TDM est normale dans 20 % des HSA → PL indispensable (normale > 12 h élimine l'HSA). L'artériographie cérébrale est l'examen de référence diagnostique et thérapeutique (jamais contre-indiquée)." },
+              { text: "Une TDM sans injection normale élimine formellement le diagnostic d'hémorragie méningée.", correct: false, fatal: false, explanation: "Piège QCM : la TDM peut être normale dans 20 % des cas (hémorragie discrète ou tardive > 5–8 j)." },
+              { text: "L'artériographie cérébrale est contre-indiquée à la phase aiguë par risque de rupture.", correct: false, fatal: false, explanation: "Piège QCM : l'artériographie étudie les 4 axes et le polygone de Willis à visée diagnostique et endovasculaire ; elle n'est jamais contre-indiquée." },
+              { text: "L'anévrisme intracrânien est une cause rare d'HSA et siège surtout dans le territoire vertébro-basilaire.", correct: false, fatal: false, explanation: "L'anévrisme sacciforme représente 80–85 % des HSA et siège à 80 % dans le territoire carotidien antérieur." }
             ]
           },
           {
             prompt: "Prévention des complications en USI & Traitement de l'anévrisme",
             revealed: null,
             options: [
-              { text: "USI, contrôle TA (PAS < 140–160 mmHg), Nimodipine (prévention du vasospasme de J3–J14, pic J7) + exclusion précoce de l'anévrisme par embolisation (coils) ou clip chirurgical (grade WFNS I–III).", correct: true, fatal: false, explanation: "Les 3 complications majeures sont resaignement, vasospasme (J3–J14, pic J7, jamais à H12 → prévention par Nimodipine) et hydrocéphalie (aiguë → DVE ; chronique → DVP). Exclusion précoce pour grades I–III (différée grade IV, CI grade V, Fiches p. 53–54)." },
-              { text: "Utiliser la Nimodipine pour maintenir la PAS au-dessus de 160 mmHg et administrer des corticoïdes IV.", correct: false, fatal: true, explanation: "Piège absolu de QCM : la Nimodipine est un inhibiteur calcique à effet HYPOTENSEUR (elle ne sert JAMAIS à maintenir la PAS > 160 mmHg), et la corticothérapie IV est à éviter à la phase aiguë (Fiche p. 54)." },
-              { text: "Traiter l'anévrisme par radiothérapie stéréotaxique.", correct: false, fatal: false, explanation: "Piège QCM : la radiothérapie stéréotaxique concerne certaines MAV, JAMAIS les anévrismes artériels (coils ou clip uniquement, Fiches p. 52, 54)." },
-              { text: "Le vasospasme survient classiquement à H12 et se traite chirurgicalement.", correct: false, fatal: false, explanation: "Double piège : à H12 on craint le resaignement ou l'hydrocéphalie aiguë ; le vasospasme survient entre J3–J4 et J10–J14 (pic J7) et sa prévention est médicale par Nimodipine (Fiche p. 53)." }
+              { text: "USI, contrôle TA (PAS < 140–160 mmHg), Nimodipine (prévention du vasospasme de J3–J14, pic J7) + exclusion précoce de l'anévrisme par embolisation (coils) ou clip chirurgical (grade WFNS I–III).", correct: true, fatal: false, explanation: "Les 3 complications majeures sont resaignement, vasospasme (J3–J14, pic J7, jamais à H12 → prévention par Nimodipine) et hydrocéphalie (aiguë → DVE ; chronique → DVP). Exclusion précoce pour grades I–III (différée grade IV, CI grade V)." },
+              { text: "Utiliser la Nimodipine pour maintenir la PAS au-dessus de 160 mmHg et administrer des corticoïdes IV.", correct: false, fatal: true, explanation: "Piège absolu de QCM : la Nimodipine est un inhibiteur calcique à effet HYPOTENSEUR (elle ne sert JAMAIS à maintenir la PAS > 160 mmHg), et la corticothérapie IV est à éviter à la phase aiguë." },
+              { text: "Traiter l'anévrisme par radiothérapie stéréotaxique.", correct: false, fatal: false, explanation: "Piège QCM : la radiothérapie stéréotaxique concerne certaines MAV, JAMAIS les anévrismes artériels (coils ou clip uniquement)." },
+              { text: "Le vasospasme survient classiquement à H12 et se traite chirurgicalement.", correct: false, fatal: false, explanation: "Double piège : à H12 on craint le resaignement ou l'hydrocéphalie aiguë ; le vasospasme survient entre J3–J4 et J10–J14 (pic J7) et sa prévention est médicale par Nimodipine." }
             ]
           }
         ],
@@ -1227,7 +1227,7 @@
         urgency: "URGENCE VITALE",
         urgencyType: "vital",
         title: "Syndrome de Guillain-Barré (PRNA) en Aggravation",
-        ref: "Fiches p. 21–22",
+        ref: "",
         vitals: ["J5 d'extension", "CV : 18 mL/kg", "ROT : Abolis", "Sphincters : Normaux"],
         vignette: "Homme de 38 ans, épisode diarrhéique il y a 2 semaines. Depuis 5 jours : paresthésies des pieds puis déficit moteur bilatéral, symétrique et ascendant (MI puis MS), hypotonie, aréflexie diffuse, diplégie faciale, sans trouble sphinctérien. Ce soir : voix nasonnée, CV = 18 mL/kg et variations tensionnelles / arythmies.",
         steps: [
@@ -1235,30 +1235,30 @@
             prompt: "Évaluation de la gravité & Orientation",
             revealed: null,
             options: [
-              { text: "Transfert immédiat en réanimation : risque vital de paralysie respiratoire (CV < 20 mL/kg) et de troubles neurovégétatifs / dysautonomie.", correct: true, fatal: false, explanation: "Les 2 complications vitales du SGB sont l'atteinte respiratoire (réanimation dès CV < 20 mL/kg) et la dysautonomie (arythmies, instabilité tensionnelle). L'absence de troubles sphinctériens confirme le cadre périphérique typique (Fiche p. 21)." },
-              { text: "Garder le patient en salle de médecine tant que la phase d'extension n'a pas dépassé 4 semaines.", correct: false, fatal: false, explanation: "Dans le SGB, la phase d'extension est rapide (< 4 semaines, jamais > 4 semaines ; > 8 semaines = PIDC) et l'arrêt respiratoire peut survenir brutalement dès CV < 20 mL/kg (Fiches p. 21–22)." },
-              { text: "Réaliser une IRM médullaire et une biopsie musculaire en urgence pour confirmer le SGB.", correct: false, fatal: false, explanation: "Piège QCM : le diagnostic de SGB est essentiellement clinique (soutenu par PL et ENMG) ; la biopsie musculaire et l'IRM médullaire ne sont pas indiquées dans un tableau typique (Fiche p. 21)." },
-              { text: "Écarter le SGB car il existe une diplégie faciale.", correct: false, fatal: false, explanation: "La diplégie faciale est très fréquente (50 % des SGB) et s'associe aux troubles de déglutition (Fiche p. 21)." }
+              { text: "Transfert immédiat en réanimation : risque vital de paralysie respiratoire (CV < 20 mL/kg) et de troubles neurovégétatifs / dysautonomie.", correct: true, fatal: false, explanation: "Les 2 complications vitales du SGB sont l'atteinte respiratoire (réanimation dès CV < 20 mL/kg) et la dysautonomie (arythmies, instabilité tensionnelle). L'absence de troubles sphinctériens confirme le cadre périphérique typique." },
+              { text: "Garder le patient en salle de médecine tant que la phase d'extension n'a pas dépassé 4 semaines.", correct: false, fatal: false, explanation: "Dans le SGB, la phase d'extension est rapide (< 4 semaines, jamais > 4 semaines ; > 8 semaines = PIDC) et l'arrêt respiratoire peut survenir brutalement dès CV < 20 mL/kg." },
+              { text: "Réaliser une IRM médullaire et une biopsie musculaire en urgence pour confirmer le SGB.", correct: false, fatal: false, explanation: "Piège QCM : le diagnostic de SGB est essentiellement clinique (soutenu par PL et ENMG) ; la biopsie musculaire et l'IRM médullaire ne sont pas indiquées dans un tableau typique." },
+              { text: "Écarter le SGB car il existe une diplégie faciale.", correct: false, fatal: false, explanation: "La diplégie faciale est très fréquente (50 % des SGB) et s'associe aux troubles de déglutition." }
             ]
           },
           {
             prompt: "Interprétation paraclinique",
             revealed: "La PL réalisée à J5 retrouve une protéinorachie à 0,85 g/L avec 3 cellules/mm³. L'ENMG montre un allongement des latences distales, une baisse des vitesses de conduction et des blocs de conduction.",
             options: [
-              { text: "Dissociation albumino-cytologique au LCR + neuropathie démyélinisante à l'ENMG (en gardant à l'esprit que PL et ENMG peuvent être normaux les 1re–2e semaines).", correct: true, fatal: false, explanation: "Hyperprotéinorachie (> 0,45–0,6 g/L) sans hypercellularité (< 10 cellules/mm³) + démyélinisation segmentaire (baisse VCN, blocs de conduction, allongement onde F) signent le SGB. Piège : normaux au début n'élimine pas le diagnostic (Fiches p. 20–21)." },
-              { text: "Dégénérescence vasculaire primitive avec pléiocytose à polynucléaires dans le LCR.", correct: false, fatal: false, explanation: "Le substratum du SGB est une démyélinisation segmentaire inflammatoire auto-immune (pas une dégénérescence vasculaire), sans hypercellularité (Fiche p. 21)." },
-              { text: "Atteinte axonale pure avec amplitudes effondrées et vitesses normales : c'est la forme la plus fréquente.", correct: false, fatal: false, explanation: "Piège QCM : la forme démyélinisante est la plus fréquente ; la forme axonale est plus rare et de moins bon pronostic (Fiche p. 21)." },
-              { text: "Signe de Babinski positif attendu dans les jours qui viennent.", correct: false, fatal: false, explanation: "Le SGB est une atteinte périphérique pure : aréflexie, hypotonie, JAMAIS de Babinski ni de troubles sphinctériens (Fiches p. 20–21)." }
+              { text: "Dissociation albumino-cytologique au LCR + neuropathie démyélinisante à l'ENMG (en gardant à l'esprit que PL et ENMG peuvent être normaux les 1re–2e semaines).", correct: true, fatal: false, explanation: "Hyperprotéinorachie (> 0,45–0,6 g/L) sans hypercellularité (< 10 cellules/mm³) + démyélinisation segmentaire (baisse VCN, blocs de conduction, allongement onde F) signent le SGB. Piège : normaux au début n'élimine pas le diagnostic." },
+              { text: "Dégénérescence vasculaire primitive avec pléiocytose à polynucléaires dans le LCR.", correct: false, fatal: false, explanation: "Le substratum du SGB est une démyélinisation segmentaire inflammatoire auto-immune (pas une dégénérescence vasculaire), sans hypercellularité." },
+              { text: "Atteinte axonale pure avec amplitudes effondrées et vitesses normales : c'est la forme la plus fréquente.", correct: false, fatal: false, explanation: "Piège QCM : la forme démyélinisante est la plus fréquente ; la forme axonale est plus rare et de moins bon pronostic." },
+              { text: "Signe de Babinski positif attendu dans les jours qui viennent.", correct: false, fatal: false, explanation: "Le SGB est une atteinte périphérique pure : aréflexie, hypotonie, JAMAIS de Babinski ni de troubles sphinctériens." }
             ]
           },
           {
             prompt: "Traitement spécifique d'urgence",
             revealed: null,
             options: [
-              { text: "Immunoglobulines IV (0,4 g/kg/j pendant 5 jours) ou Plasmaphérèses (échanges plasmatiques) + soins de réanimation.", correct: true, fatal: false, explanation: "Les deux seuls traitements spécifiques validés du SGB sont les IgIV (0,4 g/kg/j × 5 j) et les échanges plasmatiques (Fiche p. 22)." },
-              { text: "Bolus de Méthylprednisolone IV (1 g/j × 3–5 jours) en 1re intention pour stopper l'inflammation.", correct: false, fatal: true, explanation: "Piège absolu de QCM : les CORTICOÏDES SONT INEFFICACES (et les immunosuppresseurs aussi) dans le syndrome de Guillain-Barré ! Retarder les IgIV/échanges plasmatiques expose à l'aggravation respiratoire (Fiche p. 22)." },
+              { text: "Immunoglobulines IV (0,4 g/kg/j pendant 5 jours) ou Plasmaphérèses (échanges plasmatiques) + soins de réanimation.", correct: true, fatal: false, explanation: "Les deux seuls traitements spécifiques validés du SGB sont les IgIV (0,4 g/kg/j × 5 j) et les échanges plasmatiques." },
+              { text: "Bolus de Méthylprednisolone IV (1 g/j × 3–5 jours) en 1re intention pour stopper l'inflammation.", correct: false, fatal: true, explanation: "Piège absolu de QCM : les CORTICOÏDES SONT INEFFICACES (et les immunosuppresseurs aussi) dans le syndrome de Guillain-Barré ! Retarder les IgIV/échanges plasmatiques expose à l'aggravation respiratoire." },
               { text: "Anticholinestérasiques (Mestinon) per os en 1re intention.", correct: false, fatal: false, explanation: "Les anticholinestérasiques traitent la myasthénie (jonction neuromusculaire), pas le SGB (nerfs/racines)." },
-              { text: "Traitement exclusivement par vitamine B1 et B12.", correct: false, fatal: false, explanation: "Les carences en B1/B6/B12 (jamais vit. D) donnent des polyneuropathies chroniques axonales, pas un SGB aigu (Fiche p. 21)." }
+              { text: "Traitement exclusivement par vitamine B1 et B12.", correct: false, fatal: false, explanation: "Les carences en B1/B6/B12 (jamais vit. D) donnent des polyneuropathies chroniques axonales, pas un SGB aigu." }
             ]
           }
         ],
@@ -1277,7 +1277,7 @@
         urgency: "URGENCE FONCTIONNELLE",
         urgencyType: "func",
         title: "Compression Médullaire Lente (Guiot)",
-        ref: "Fiches p. 71–72",
+        ref: "",
         vitals: ["Niveau sensitif : D4", "ROT MI : Vifs", "Babinski : Bilatéral", "Dorsalgies fixes"],
         vignette: "Homme de 58 ans, cancer de la prostate connu. Depuis 3 semaines, douleurs dorsales en ceinture à hauteur des mamelons (D4) ; depuis 48 h, paraparésie spastique progressive, ROT rotuliens et achilléens très vifs, signe de Babinski bilatéral, niveau sensitif net à D4 et troubles urinaires discrets.",
         steps: [
@@ -1285,30 +1285,30 @@
             prompt: "Diagnostic syndromique & Examen d'urgence",
             revealed: null,
             options: [
-              { text: "Compression médullaire dorsale (D4) associant syndrome lésionnel (radiculaire D4) et sous-lésionnel (pyramidal) → IRM médullaire (sans et avec injection) en urgence.", correct: true, fatal: false, explanation: "Urgence diagnostique et neurochirurgicale pour éviter la myélomalacie irréversible. L'IRM médullaire sans et avec injection est l'examen de choix en urgence (Fiche p. 71)." },
-              { text: "Réaliser une ponction lombaire en 1re intention pour rechercher des cellules néoplasiques dans le LCR.", correct: false, fatal: true, explanation: "Cascade physiopathologique FATALE : devant une compression médullaire, la ponction lombaire crée une chute de pression sous-lésionnelle qui aggrave brutalement la compression de la moelle et précipite la paraplégie flasque irréversible (PL formellement contre-indiquée, Fiches p. 71–72)." },
-              { text: "Diagnostiquer un syndrome de la queue de cheval et prescrire une radio lombaire simple.", correct: false, fatal: false, explanation: "Piège QCM : la moelle s'arrête en L1–L2 ; un niveau D4 avec ROT vifs et Babinski bilatéral est une compression médullaire. La queue de cheval (sous L1–L2) donne une aréflexie et JAMAIS de Babinski ni de ROT vifs (Fiches p. 71–72)." },
-              { text: "Diagnostiquer un choc spinal post-compression progressive.", correct: false, fatal: false, explanation: "Piège QCM : la phase de choc spinal (paralysie flasque + ROT abolis) survient uniquement après une lésion AIGUË, JAMAIS après une compression médullaire progressive (Fiche p. 71)." }
+              { text: "Compression médullaire dorsale (D4) associant syndrome lésionnel (radiculaire D4) et sous-lésionnel (pyramidal) → IRM médullaire (sans et avec injection) en urgence.", correct: true, fatal: false, explanation: "Urgence diagnostique et neurochirurgicale pour éviter la myélomalacie irréversible. L'IRM médullaire sans et avec injection est l'examen de choix en urgence." },
+              { text: "Réaliser une ponction lombaire en 1re intention pour rechercher des cellules néoplasiques dans le LCR.", correct: false, fatal: true, explanation: "Cascade physiopathologique FATALE : devant une compression médullaire, la ponction lombaire crée une chute de pression sous-lésionnelle qui aggrave brutalement la compression de la moelle et précipite la paraplégie flasque irréversible (PL formellement contre-indiquée)." },
+              { text: "Diagnostiquer un syndrome de la queue de cheval et prescrire une radio lombaire simple.", correct: false, fatal: false, explanation: "Piège QCM : la moelle s'arrête en L1–L2 ; un niveau D4 avec ROT vifs et Babinski bilatéral est une compression médullaire. La queue de cheval (sous L1–L2) donne une aréflexie et JAMAIS de Babinski ni de ROT vifs." },
+              { text: "Diagnostiquer un choc spinal post-compression progressive.", correct: false, fatal: false, explanation: "Piège QCM : la phase de choc spinal (paralysie flasque + ROT abolis) survient uniquement après une lésion AIGUË, JAMAIS après une compression médullaire progressive." }
             ]
           },
           {
             prompt: "Évaluation pronostique — Courbe de Guiot",
             revealed: "L'IRM médullaire confirme une métastase vertébrale D4 avec épidurite compressive refoulant la moelle. Le patient est au stade de paraparésie spastique (Stade 1–2 de Guiot).",
             options: [
-              { text: "Stade encore RÉVERSIBLE (les 4 premiers stades de Guiot sont réversibles ; seul le stade 5 de paraplégie flasque est irréversible par ischémie/myélomalacie).", correct: true, fatal: false, explanation: "Courbe de Guiot : 1) Paraparésie → 2) Paraplégie spasmodique → 3) Hyperspasmodique → 4) Flasco-spasmodique (tous réversibles) → 5) Paraplégie flasque (IRRÉVERSIBLE par ischémie/nécrose, Fiche p. 71)." },
-              { text: "Dès l'apparition d'un signe de Babinski, la lésion médullaire est irréversible.", correct: false, fatal: false, explanation: "Faux : le Babinski apparaît dès les premiers stades spastiques qui restent parfaitement réversibles si la décompression est précoce (Fiche p. 71)." },
-              { text: "Dans le syndrome lésionnel D4, on s'attend à trouver des ROT vifs et un steppage dans le sous-lésionnel.", correct: false, fatal: false, explanation: "Double piège QCM : le syndrome lésionnel est PÉRIPHÉRIQUE (ROT abolis, jamais vifs), et le sous-lésionnel est CENTRAL spastique (ROT vifs, jamais de steppage, Fiches p. 71–72)." },
-              { text: "Les troubles sphinctériens sont toujours totalement absents dans une compression médullaire dorsale.", correct: false, fatal: false, explanation: "Piège QCM : dans le sous-lésionnel, les troubles sphinctériens sont discrets et tardifs (pas au 1er plan sauf cône terminal), mais ils ne sont PAS absents (Fiche p. 71)." }
+              { text: "Stade encore RÉVERSIBLE (les 4 premiers stades de Guiot sont réversibles ; seul le stade 5 de paraplégie flasque est irréversible par ischémie/myélomalacie).", correct: true, fatal: false, explanation: "Courbe de Guiot : 1) Paraparésie → 2) Paraplégie spasmodique → 3) Hyperspasmodique → 4) Flasco-spasmodique (tous réversibles) → 5) Paraplégie flasque (IRRÉVERSIBLE par ischémie/nécrose)." },
+              { text: "Dès l'apparition d'un signe de Babinski, la lésion médullaire est irréversible.", correct: false, fatal: false, explanation: "Faux : le Babinski apparaît dès les premiers stades spastiques qui restent parfaitement réversibles si la décompression est précoce." },
+              { text: "Dans le syndrome lésionnel D4, on s'attend à trouver des ROT vifs et un steppage dans le sous-lésionnel.", correct: false, fatal: false, explanation: "Double piège QCM : le syndrome lésionnel est PÉRIPHÉRIQUE (ROT abolis, jamais vifs), et le sous-lésionnel est CENTRAL spastique (ROT vifs, jamais de steppage)." },
+              { text: "Les troubles sphinctériens sont toujours totalement absents dans une compression médullaire dorsale.", correct: false, fatal: false, explanation: "Piège QCM : dans le sous-lésionnel, les troubles sphinctériens sont discrets et tardifs (pas au 1er plan sauf cône terminal), mais ils ne sont PAS absents." }
             ]
           },
           {
             prompt: "Prise en charge étiologique & Diagnostics différentiels",
             revealed: null,
             options: [
-              { text: "Prise en charge multidisciplinaire urgente : corticoïdes + décompression chirurgicale + radiothérapie / chimiothérapie (cancers ostéophiles : prostate, poumon, sein, myélome multiple).", correct: true, fatal: false, explanation: "Les métastases vertébrales (prostate, poumon, sein et myélome multiple) peuvent donner une compression aiguë et relèvent d'une PEC multidisciplinaire urgente. Diagnostic différentiel infectieux : spondylodiscite / Mal de Pott (BK, jamais S. aureus, Fiche p. 72)." },
-              { text: "Le myélome multiple ne provoque pas de compression vertébrale ; différer le traitement de 15 jours.", correct: false, fatal: false, explanation: "Piège QCM : le myélome multiple donne bien des compressions vertébrales, et tout retard expose au stade 5 irréversible (Fiche p. 72)." },
-              { text: "S'il s'agissait d'une atteinte cervicale haute C1–C4, elle se traduirait par une paraplégie flasque et une névralgie intercostale.", correct: false, fatal: false, explanation: "Piège QCM : une atteinte C1–C4 donne une TÉTRAPLÉGIE spastique + névralgie d'Arnold + troubles ventilatoires (nerf phrénique C3–C5), jamais une paraplégie flasque ni une névralgie intercostale (Fiche p. 71)." },
-              { text: "Un astrocytome est la cause classique du syndrome de la queue de cheval.", correct: false, fatal: false, explanation: "Piège QCM : l'astrocytome est intramédullaire ; les causes de queue de cheval sont hernie discale, canal lombaire étroit, épendymome du filum terminale et neurinome lombaire (Fiche p. 72)." }
+              { text: "Prise en charge multidisciplinaire urgente : corticoïdes + décompression chirurgicale + radiothérapie / chimiothérapie (cancers ostéophiles : prostate, poumon, sein, myélome multiple).", correct: true, fatal: false, explanation: "Les métastases vertébrales (prostate, poumon, sein et myélome multiple) peuvent donner une compression aiguë et relèvent d'une PEC multidisciplinaire urgente. Diagnostic différentiel infectieux : spondylodiscite / Mal de Pott (BK, jamais S. aureus)." },
+              { text: "Le myélome multiple ne provoque pas de compression vertébrale ; différer le traitement de 15 jours.", correct: false, fatal: false, explanation: "Piège QCM : le myélome multiple donne bien des compressions vertébrales, et tout retard expose au stade 5 irréversible." },
+              { text: "S'il s'agissait d'une atteinte cervicale haute C1–C4, elle se traduirait par une paraplégie flasque et une névralgie intercostale.", correct: false, fatal: false, explanation: "Piège QCM : une atteinte C1–C4 donne une TÉTRAPLÉGIE spastique + névralgie d'Arnold + troubles ventilatoires (nerf phrénique C3–C5), jamais une paraplégie flasque ni une névralgie intercostale." },
+              { text: "Un astrocytome est la cause classique du syndrome de la queue de cheval.", correct: false, fatal: false, explanation: "Piège QCM : l'astrocytome est intramédullaire ; les causes de queue de cheval sont hernie discale, canal lombaire étroit, épendymome du filum terminale et neurinome lombaire." }
             ]
           }
         ],
@@ -1327,7 +1327,7 @@
         urgency: "PIÈGE D'EXAMEN",
         urgencyType: "trap",
         title: "Paralysie Faciale Périphérique (a frigore / Bell)",
-        ref: "Fiches p. 22, 70",
+        ref: "",
         vitals: ["Âge : 27 ans", "T° : 37,0 °C", "Charles Bell (+)", "Oreille : Normale"],
         vignette: "Homme de 27 ans, sans antécédent. Apparition aiguë ce matin d'une asymétrie faciale précédée de douleurs rétro-auriculaires droites : effacement des rides du front droit et du pli nasogénien, déviation de la bouche vers la gauche, inocclusion palpébrale droite (signe de Charles Bell positif), réflexe cornéen aboli à droite. Pas de vésicules au conduit auditif ni sur le lobe, reste de l'examen neurologique strictement normal.",
         steps: [
@@ -1335,29 +1335,29 @@
             prompt: "Diagnostic positif & Piège de l'imagerie",
             revealed: null,
             options: [
-              { text: "Paralysie Faciale Périphérique (PFP) aiguë idiopathique (a frigore / de Bell) → Pas de TDM cérébrale en urgence de règle devant une PFP isolée typique du sujet jeune.", correct: true, fatal: false, explanation: "Atteinte des étages supérieur (front lisse) ET inférieur + signe de Charles Bell positif + réflexe cornéen aboli = PFP. La forme a frigore (Bell) est la cause la plus fréquente (> 50 % récupération complète) et n'impose pas de TDM cérébrale en urgence si elle est isolée chez le sujet jeune (Fiche p. 70)." },
-              { text: "Paralysie Faciale Centrale (PFC) sur AVC sylvien → Déclencher une alerte thrombolyse.", correct: false, fatal: false, explanation: "Piège fondamental : la PFC épargne l'étage supérieur (rides du front conservées), a un signe de Charles Bell NÉGATIF, présente une dissociation automatico-volontaire et s'associe à une hémiplégie controlatérale (Fiches p. 22, 70)." },
-              { text: "Zona du ganglion géniculé confirmé par les douleurs rétro-auriculaires.", correct: false, fatal: false, explanation: "Le zona comporte une éruption vésiculeuse du lobe de l'oreille / zone de Ramsay-Hunt (absente ici, Fiche p. 70)." },
-              { text: "Rechercher une hypoesthésie de l'hémiface droite car le nerf VII est le nerf sensitif de la face.", correct: false, fatal: false, explanation: "Piège QCM : la PFP ne donne PAS d'hypoesthésie/anesthésie de la face (sensibilité faciale = nerf trijumeau V ; le VII assure motricité faciale, sécrétion lacrymale et goût des 2/3 antérieurs de la langue, Fiches p. 22, 69–70)." }
+              { text: "Paralysie Faciale Périphérique (PFP) aiguë idiopathique (a frigore / de Bell) → Pas de TDM cérébrale en urgence de règle devant une PFP isolée typique du sujet jeune.", correct: true, fatal: false, explanation: "Atteinte des étages supérieur (front lisse) ET inférieur + signe de Charles Bell positif + réflexe cornéen aboli = PFP. La forme a frigore (Bell) est la cause la plus fréquente (> 50 % récupération complète) et n'impose pas de TDM cérébrale en urgence si elle est isolée chez le sujet jeune." },
+              { text: "Paralysie Faciale Centrale (PFC) sur AVC sylvien → Déclencher une alerte thrombolyse.", correct: false, fatal: false, explanation: "Piège fondamental : la PFC épargne l'étage supérieur (rides du front conservées), a un signe de Charles Bell NÉGATIF, présente une dissociation automatico-volontaire et s'associe à une hémiplégie controlatérale." },
+              { text: "Zona du ganglion géniculé confirmé par les douleurs rétro-auriculaires.", correct: false, fatal: false, explanation: "Le zona comporte une éruption vésiculeuse du lobe de l'oreille / zone de Ramsay-Hunt (absente ici)." },
+              { text: "Rechercher une hypoesthésie de l'hémiface droite car le nerf VII est le nerf sensitif de la face.", correct: false, fatal: false, explanation: "Piège QCM : la PFP ne donne PAS d'hypoesthésie/anesthésie de la face (sensibilité faciale = nerf trijumeau V ; le VII assure motricité faciale, sécrétion lacrymale et goût des 2/3 antérieurs de la langue)." }
             ]
           },
           {
             prompt: "Sémiologie fine & Cotation",
             revealed: null,
             options: [
-              { text: "Coter la sévérité selon la classification de House-Brackmann (grades I à VI) ; on peut retrouver le signe des cils de Souques, une hyperacousie douloureuse et une agueusie des 2/3 antérieurs de la langue.", correct: true, fatal: false, explanation: "Tous les signes classiques de la PFP sont réunis : House-Brackmann (I–VI), Charles Bell (+), cils de Souques, abolition du réflexe cornéen (voie efférente VII ; voie afférente = V1), hyperacousie et agueusie des 2/3 antérieurs (Fiches p. 22, 69–70)." },
-              { text: "La PFP se caractérise par une dissociation automatico-volontaire et une exophtalmie.", correct: false, fatal: false, explanation: "Piège QCM : la dissociation automatico-volontaire appartient à la PFC (absente dans la PFP), et il n'y a pas d'exophtalmie (Fiche p. 70)." },
-              { text: "Dans le réflexe cornéen, la voie afférente est le nerf maxillaire (V2) et la réponse normale est un clignement uniquement homolatéral.", correct: false, fatal: false, explanation: "Double piège QCM : voie afférente = branche ophtalmique V1 (pas V2), voie efférente = VII, réponse normale = clignement BILATÉRAL (jamais homolatéral seul, Fiche p. 69)." },
-              { text: "La sclérose en plaques est la cause la plus fréquente de PFP aiguë isolée.", correct: false, fatal: false, explanation: "Piège QCM : la cause la plus fréquente est la paralysie faciale idiopathique a frigore de Bell (Fiche p. 70)." }
+              { text: "Coter la sévérité selon la classification de House-Brackmann (grades I à VI) ; on peut retrouver le signe des cils de Souques, une hyperacousie douloureuse et une agueusie des 2/3 antérieurs de la langue.", correct: true, fatal: false, explanation: "Tous les signes classiques de la PFP sont réunis : House-Brackmann (I–VI), Charles Bell (+), cils de Souques, abolition du réflexe cornéen (voie efférente VII ; voie afférente = V1), hyperacousie et agueusie des 2/3 antérieurs." },
+              { text: "La PFP se caractérise par une dissociation automatico-volontaire et une exophtalmie.", correct: false, fatal: false, explanation: "Piège QCM : la dissociation automatico-volontaire appartient à la PFC (absente dans la PFP), et il n'y a pas d'exophtalmie." },
+              { text: "Dans le réflexe cornéen, la voie afférente est le nerf maxillaire (V2) et la réponse normale est un clignement uniquement homolatéral.", correct: false, fatal: false, explanation: "Double piège QCM : voie afférente = branche ophtalmique V1 (pas V2), voie efférente = VII, réponse normale = clignement BILATÉRAL (jamais homolatéral seul)." },
+              { text: "La sclérose en plaques est la cause la plus fréquente de PFP aiguë isolée.", correct: false, fatal: false, explanation: "Piège QCM : la cause la plus fréquente est la paralysie faciale idiopathique a frigore de Bell." }
             ]
           },
           {
             prompt: "Ordonnance de prise en charge complète",
             revealed: null,
             options: [
-              { text: "Corticothérapie orale (Prednisolone 1 mg/kg/j) + Aciclovir (si vu < J3–J7) + protection oculaire stricte (larmes artificielles, pansement occlusif nocturne) + kinésithérapie.", correct: true, fatal: false, explanation: "La corticothérapie précoce améliore significativement la récupération, et la prévention de la kératite (larmes + occlusion nocturne) est indispensable face à la lagophtalmie (Fiches p. 22, 70)." },
-              { text: "Rassurer le patient sans aucun collyre ni occlusion palpébrale puisque la récupération est souvent spontanée.", correct: false, fatal: true, explanation: "Risque fonctionnel grave : l'inocclusion palpébrale (lagophtalmie) expose à un dessèchement cornéen rapide, une kératite et un ulcère cornéen pouvant menacer la vision (Fiche p. 22)." },
-              { text: "Antibiothérapie probabiliste par Amoxicilline + AINS seuls.", correct: false, fatal: false, explanation: "Inefficace : le traitement repose sur la Prednisolone 1 mg/kg/j (± Aciclovir précoce) et la protection oculaire (Fiche p. 22)." },
+              { text: "Corticothérapie orale (Prednisolone 1 mg/kg/j) + Aciclovir (si vu < J3–J7) + protection oculaire stricte (larmes artificielles, pansement occlusif nocturne) + kinésithérapie.", correct: true, fatal: false, explanation: "La corticothérapie précoce améliore significativement la récupération, et la prévention de la kératite (larmes + occlusion nocturne) est indispensable face à la lagophtalmie." },
+              { text: "Rassurer le patient sans aucun collyre ni occlusion palpébrale puisque la récupération est souvent spontanée.", correct: false, fatal: true, explanation: "Risque fonctionnel grave : l'inocclusion palpébrale (lagophtalmie) expose à un dessèchement cornéen rapide, une kératite et un ulcère cornéen pouvant menacer la vision." },
+              { text: "Antibiothérapie probabiliste par Amoxicilline + AINS seuls.", correct: false, fatal: false, explanation: "Inefficace : le traitement repose sur la Prednisolone 1 mg/kg/j (± Aciclovir précoce) et la protection oculaire." },
               { text: "Décompression chirurgicale immédiate du nerf facial.", correct: false, fatal: false, explanation: "La PFP a frigore relève d'une prise en charge médicale et rééducative." }
             ]
           }
@@ -1377,7 +1377,7 @@
         urgency: "URGENCE FONCTIONNELLE",
         urgencyType: "func",
         title: "Artérite Temporale de Horton (Risque Cécité)",
-        ref: "Fiche p. 24",
+        ref: "",
         vitals: ["Âge : 68 ans", "VS : 94 mm", "Artère temp. : Indurée", "Vision : Éclipses"],
         vignette: "Femme de 68 ans consultant pour des céphalées temporales bilatérales progressives et permanentes depuis 12 jours, associées à une claudication de la mâchoire à la mastication, un signe du peigne, une altération de l'état général et des éclipses visuelles. Artère temporale indurée et non pulsatile. VS et CRP très élevées.",
         steps: [
@@ -1385,30 +1385,30 @@
             prompt: "Diagnostic & Distinction QCM incontournable",
             revealed: null,
             options: [
-              { text: "Artérite temporale de Horton (Maladie de Horton) — vascularite du sujet > 50–60 ans exposant à une complication redoutable : la cécité définitive (ischémie du nerf optique / thrombose de l'artère centrale de la rétine).", correct: true, fatal: false, explanation: "Sujet âgé (> 50–60 ans, femme) + céphalée temporale permanente + claudication de la mâchoire + signe du peigne + artère indurée non pulsatile + syndrome inflammatoire = Maladie de Horton (Fiche p. 24)." },
-              { text: "Céphalée de Horton (Algie Vasculaire de la Face) → Prescrire des Triptans et de l'oxygène en crise.", correct: false, fatal: true, explanation: "Piège classique de confusion en QCM : la « Céphalée de Horton » (= AVF / Cluster Headache) touche l'HOMME JEUNE avec crises brèves (15 min–3 h) périorbitaires + signes végétatifs (larmoiement, CBH) → Triptans/O2. La « Maladie / Artérite de Horton » est une vascularite > 50 ans menaçant de cécité définitive → Corticoïdes en urgence ! (Fiche p. 24)." },
-              { text: "Névralgie essentielle du trijumeau → Débuter de la Carbamazépine (Tégrétol).", correct: false, fatal: false, explanation: "La névralgie essentielle du V donne des accès brefs (< 2 min) fulgurants en éclair avec zone gâchette, intervalles libres et bilan normal (Fiche p. 24)." },
-              { text: "Céphalée de tension aiguë liée à l'âge.", correct: false, fatal: false, explanation: "Piège QCM : la céphalée de tension est chronique, jamais aiguë, et ne donne ni syndrome inflammatoire ni artère indurée (Fiche p. 23)." }
+              { text: "Artérite temporale de Horton (Maladie de Horton) — vascularite du sujet > 50–60 ans exposant à une complication redoutable : la cécité définitive (ischémie du nerf optique / thrombose de l'artère centrale de la rétine).", correct: true, fatal: false, explanation: "Sujet âgé (> 50–60 ans, femme) + céphalée temporale permanente + claudication de la mâchoire + signe du peigne + artère indurée non pulsatile + syndrome inflammatoire = Maladie de Horton." },
+              { text: "Céphalée de Horton (Algie Vasculaire de la Face) → Prescrire des Triptans et de l'oxygène en crise.", correct: false, fatal: true, explanation: "Piège classique de confusion en QCM : la « Céphalée de Horton » (= AVF / Cluster Headache) touche l'HOMME JEUNE avec crises brèves (15 min–3 h) périorbitaires + signes végétatifs (larmoiement, CBH) → Triptans/O2. La « Maladie / Artérite de Horton » est une vascularite > 50 ans menaçant de cécité définitive → Corticoïdes en urgence !." },
+              { text: "Névralgie essentielle du trijumeau → Débuter de la Carbamazépine (Tégrétol).", correct: false, fatal: false, explanation: "La névralgie essentielle du V donne des accès brefs (< 2 min) fulgurants en éclair avec zone gâchette, intervalles libres et bilan normal." },
+              { text: "Céphalée de tension aiguë liée à l'âge.", correct: false, fatal: false, explanation: "Piège QCM : la céphalée de tension est chronique, jamais aiguë, et ne donne ni syndrome inflammatoire ni artère indurée." }
             ]
           },
           {
             prompt: "Décision thérapeutique immédiate & Confirmation diagnostique",
             revealed: null,
             options: [
-              { text: "Débuter une corticothérapie en URGENCE immédiate (sans attendre) + programmer une biopsie de l'artère temporale pour certitude (artérite giganto-cellulaire).", correct: true, fatal: false, explanation: "Devant le risque imminent de cécité définitive (voire bilatéralisation), la corticothérapie est une urgence absolue. La biopsie de l'artère temporale apporte la certitude histologique (artérite giganto-cellulaire, Fiche p. 24)." },
+              { text: "Débuter une corticothérapie en URGENCE immédiate (sans attendre) + programmer une biopsie de l'artère temporale pour certitude (artérite giganto-cellulaire).", correct: true, fatal: false, explanation: "Devant le risque imminent de cécité définitive (voire bilatéralisation), la corticothérapie est une urgence absolue. La biopsie de l'artère temporale apporte la certitude histologique (artérite giganto-cellulaire)." },
               { text: "Attendre le résultat anatomopathologique de la biopsie de l'artère temporale avant d'introduire les corticoïdes.", correct: false, fatal: true, explanation: "Cascade physiopathologique FATALE pour la vision : l'occlusion inflammatoire des artères ciliaires postérieures ou de l'artère centrale de la rétine peut survenir en quelques heures et entraîner une cécité définitive irréversible !" },
-              { text: "Prescrire des AINS de courte durée et des antalgiques simples pour calmer la douleur temporale.", correct: false, fatal: true, explanation: "Piège formel de QCM : les AINS de courte durée, antalgiques ou antidépresseurs seuls ne bloquent pas la vascularite et exposent à la cécité définitive (Fiche p. 24)." },
-              { text: "Indométacine en 1re intention.", correct: false, fatal: false, explanation: "L'indométacine est le traitement spectaculaire de l'hémicrânie paroxystique chronique (femme, sans zone gâchette, Fiche p. 24)." }
+              { text: "Prescrire des AINS de courte durée et des antalgiques simples pour calmer la douleur temporale.", correct: false, fatal: true, explanation: "Piège formel de QCM : les AINS de courte durée, antalgiques ou antidépresseurs seuls ne bloquent pas la vascularite et exposent à la cécité définitive." },
+              { text: "Indométacine en 1re intention.", correct: false, fatal: false, explanation: "L'indométacine est le traitement spectaculaire de l'hémicrânie paroxystique chronique (femme, sans zone gâchette)." }
             ]
           },
           {
             prompt: "Vérification rapide des autres algies faciales aux urgences",
             revealed: null,
             options: [
-              { text: "AVF = Triptans/O2 en crise + Vérapamil en fond ; Névralgie essentielle du V = Carbamazépine (réflexe cornéen présent) ; Migraine = AINS/Triptans en crise + Bêtabloquants en fond.", correct: true, fatal: false, explanation: "Récapitulatif QCM complet des traitements de 1re intention : AVF (Triptans/O2 + Vérapamil), Hémicrânie paroxystique (Indométacine), Trijumeau essentiel (Carbamazépine), Migraine (AINS/Triptans + Propranolol), Horton (Corticoïdes urgents, Fiches p. 23–24)." },
-              { text: "La névralgie essentielle du trijumeau s'accompagne d'une abolition du réflexe cornéen et d'un fond douloureux permanent.", correct: false, fatal: false, explanation: "Piège QCM : fond douloureux permanent + hypoesthésie + réflexe cornéen aboli signent une névralgie SYMPTOMATIQUE (tumeur, SEP, fracture), jamais la forme essentielle (Fiche p. 24)." },
-              { text: "L'AVF se traite par Indométacine et comporte souvent une diplopie et une NORB.", correct: false, fatal: false, explanation: "Piège QCM : l'AVF ne répond ni aux antalgiques habituels ni à l'indométacine, et ne comporte PAS de diplopie, PAS de scotome visuel ni de NORB (Fiche p. 24)." },
-              { text: "La migraine de l'enfant dure plus longtemps que chez l'adulte et son traitement de crise repose sur les bêtabloquants.", correct: false, fatal: false, explanation: "Double piège QCM : la migraine de l'enfant est de durée plus COURTE (souvent bilatérale), et les bêtabloquants sont un traitement de FOND, jamais de crise (Fiche p. 23)." }
+              { text: "AVF = Triptans/O2 en crise + Vérapamil en fond ; Névralgie essentielle du V = Carbamazépine (réflexe cornéen présent) ; Migraine = AINS/Triptans en crise + Bêtabloquants en fond.", correct: true, fatal: false, explanation: "Récapitulatif QCM complet des traitements de 1re intention : AVF (Triptans/O2 + Vérapamil), Hémicrânie paroxystique (Indométacine), Trijumeau essentiel (Carbamazépine), Migraine (AINS/Triptans + Propranolol), Horton (Corticoïdes urgents)." },
+              { text: "La névralgie essentielle du trijumeau s'accompagne d'une abolition du réflexe cornéen et d'un fond douloureux permanent.", correct: false, fatal: false, explanation: "Piège QCM : fond douloureux permanent + hypoesthésie + réflexe cornéen aboli signent une névralgie SYMPTOMATIQUE (tumeur, SEP, fracture), jamais la forme essentielle." },
+              { text: "L'AVF se traite par Indométacine et comporte souvent une diplopie et une NORB.", correct: false, fatal: false, explanation: "Piège QCM : l'AVF ne répond ni aux antalgiques habituels ni à l'indométacine, et ne comporte PAS de diplopie, PAS de scotome visuel ni de NORB." },
+              { text: "La migraine de l'enfant dure plus longtemps que chez l'adulte et son traitement de crise repose sur les bêtabloquants.", correct: false, fatal: false, explanation: "Double piège QCM : la migraine de l'enfant est de durée plus COURTE (souvent bilatérale), et les bêtabloquants sont un traitement de FOND, jamais de crise." }
             ]
           }
         ],
@@ -1427,7 +1427,7 @@
         urgency: "URGENCE VITALE",
         urgencyType: "vital",
         title: "Encéphalite Herpétique (HSV-1)",
-        ref: "Fiche p. 65",
+        ref: "",
         vitals: ["T° : 39,1 °C", "Confusion + Agressivité", "Cacosmie", "Crise focale"],
         vignette: "Femme de 39 ans amenée pour fièvre à 39,1 °C depuis 48 h, céphalées précoces, confusion, agressivité brutale, épisodes d'hallucinations olfactives (cacosmie), aphasie de type Wernicke et une crise convulsive focale. Pas d'anisocorie.",
         steps: [
@@ -1435,9 +1435,9 @@
             prompt: "Orientation clinique & Bilan d'urgence",
             revealed: null,
             options: [
-              { text: "Évoquer en priorité une encéphalite herpétique (HSV-1) (méningo-encéphalite fébrile à tropisme temporal) → TDM/IRM cérébrale + PL avec PCR HSV-1 dans le LCR.", correct: true, fatal: false, explanation: "Fièvre + confusion/troubles de conscience + signes temporaux (cacosmie, aphasie de Wernicke, agressivité, crises) = tableau typique d'encéphalite herpétique HSV-1, la plus fréquente des encéphalites aiguës (Fiche p. 65)." },
+              { text: "Évoquer en priorité une encéphalite herpétique (HSV-1) (méningo-encéphalite fébrile à tropisme temporal) → TDM/IRM cérébrale + PL avec PCR HSV-1 dans le LCR.", correct: true, fatal: false, explanation: "Fièvre + confusion/troubles de conscience + signes temporaux (cacosmie, aphasie de Wernicke, agressivité, crises) = tableau typique d'encéphalite herpétique HSV-1, la plus fréquente des encéphalites aiguës." },
               { text: "Évoquer une bouffée délirante aiguë psychiatrique et transférer en psychiatrie sans imagerie.", correct: false, fatal: false, explanation: "Tout trouble comportemental/agressivité aigu fébrile avec signes temporaux est une urgence neurologique infectieuse jusqu'à preuve du contraire." },
-              { text: "Écarter une encéphalite herpétique si la diplopie horizontale en abduction est absente.", correct: false, fatal: false, explanation: "Piège QCM : l'encéphalite herpétique ne comporte pas de diplopie horizontale en abduction (Fiche p. 65)." },
+              { text: "Écarter une encéphalite herpétique si la diplopie horizontale en abduction est absente.", correct: false, fatal: false, explanation: "Piège QCM : l'encéphalite herpétique ne comporte pas de diplopie horizontale en abduction." },
               { text: "Attendre le résultat définitif de la PCR HSV-1 avant d'envisager un traitement antiviral.", correct: false, fatal: false, explanation: "L'évolution spontanée est rapidement fatale ou lourdement séquellaire : le traitement antiviral doit être instauré en extrême urgence dès la suspicion !" }
             ]
           },
@@ -1445,20 +1445,20 @@
             prompt: "Interprétation paraclinique & Piège PCR",
             revealed: "L'IRM cérébrale montre des hypersignaux T2 temporaux et fronto-orbitaires ASYMÉTRIQUES. La PL retrouve un LCR clair avec 85 lymphocytes/mm³, protéinorachie à 0,72 g/L et glycorachie normale. La 1re PCR HSV-1 à H24 est revenue négative.",
             options: [
-              { text: "Aspect typique d'encéphalite herpétique (nécrosante, hémorragique et ASYMÉTRIQUE) ; une PCR HSV-1 négative dans les 24–96 premières heures n'élimine PAS le diagnostic.", correct: true, fatal: false, explanation: "L'HSV-1 donne un LCR clair lymphocytaire, protéinorachie < 1 g/L, glycorachie normale, et des hypersignaux T2 bitemporaux/fronto-temporaux ASYMÉTRIQUES (jamais symétriques, jamais thalamiques). La PCR peut être faussement négative les 24–96 premières heures (Fiche p. 65)." },
-              { text: "Arrêter immédiatement l'antiviral car la PCR HSV-1 à H24 est négative.", correct: false, fatal: true, explanation: "Cascade physiopathologique FATALE : la PCR peut être faussement négative dans les 24–96 premières heures ! Arrêter l'Aciclovir laisse la nécrose hémorragique temporale progresser vers le coma, l'HIC et le décès (Fiche p. 65)." },
-              { text: "Ce LCR évoque une méningite bactérienne purulente (polynucléaires et hypoglycorachie).", correct: false, fatal: false, explanation: "La méningite bactérienne donne nombreux polynucléaires + hyperprotéinorachie + HYPOGLYCORACHIE (jamais de glycorachie normale/élevée). Ici le LCR est lymphocytaire normoglycorachique = viral (Fiche p. 65)." },
-              { text: "L'IRM de l'encéphalite herpétique se caractérise par des lésions thalamiques strictement symétriques.", correct: false, fatal: false, explanation: "Double piège QCM : l'encéphalite herpétique est ASYMÉTRIQUE (jamais symétrique), temporale/fronto-orbitaire/insulaire (pas thalamique, Fiche p. 65)." }
+              { text: "Aspect typique d'encéphalite herpétique (nécrosante, hémorragique et ASYMÉTRIQUE) ; une PCR HSV-1 négative dans les 24–96 premières heures n'élimine PAS le diagnostic.", correct: true, fatal: false, explanation: "L'HSV-1 donne un LCR clair lymphocytaire, protéinorachie < 1 g/L, glycorachie normale, et des hypersignaux T2 bitemporaux/fronto-temporaux ASYMÉTRIQUES (jamais symétriques, jamais thalamiques). La PCR peut être faussement négative les 24–96 premières heures." },
+              { text: "Arrêter immédiatement l'antiviral car la PCR HSV-1 à H24 est négative.", correct: false, fatal: true, explanation: "Cascade physiopathologique FATALE : la PCR peut être faussement négative dans les 24–96 premières heures ! Arrêter l'Aciclovir laisse la nécrose hémorragique temporale progresser vers le coma, l'HIC et le décès." },
+              { text: "Ce LCR évoque une méningite bactérienne purulente (polynucléaires et hypoglycorachie).", correct: false, fatal: false, explanation: "La méningite bactérienne donne nombreux polynucléaires + hyperprotéinorachie + HYPOGLYCORACHIE (jamais de glycorachie normale/élevée). Ici le LCR est lymphocytaire normoglycorachique = viral." },
+              { text: "L'IRM de l'encéphalite herpétique se caractérise par des lésions thalamiques strictement symétriques.", correct: false, fatal: false, explanation: "Double piège QCM : l'encéphalite herpétique est ASYMÉTRIQUE (jamais symétrique), temporale/fronto-orbitaire/insulaire (pas thalamique)." }
             ]
           },
           {
             prompt: "Traitement spécifique & Mécanisme d'action",
             revealed: null,
             options: [
-              { text: "Aciclovir par voie intraveineuse (IV) en urgence pendant 15 à 21 jours (mécanisme : inhibition de l'ADN polymérase virale).", correct: true, fatal: false, explanation: "L'Aciclovir IV (15–21 jours) est le traitement spécifique salvateur urgent, agissant par inhibition de l'ADN polymérase virale (Fiche p. 65)." },
-              { text: "Traiter uniquement par corticoïdes IV et antipyrétiques.", correct: false, fatal: true, explanation: "Sans Aciclovir IV, la mortalité et les séquelles neurologiques de l'encéphalite herpétique sont majeures (Fiche p. 65)." },
-              { text: "Prescrire de l'Aciclovir par voie orale pendant 5 jours en ambulatoire.", correct: false, fatal: false, explanation: "Traitement obligatoirement hospitalier par voie INTRAVEINEUSE pendant 15 à 21 jours (Fiche p. 65)." },
-              { text: "Le mode d'action de l'Aciclovir est le blocage des récepteurs GABAergiques.", correct: false, fatal: false, explanation: "Piège QCM : l'Aciclovir inhibe l'ADN polymérase virale (le renforcement GABAergique concerne les antiépileptiques, Fiches p. 13, 65)." }
+              { text: "Aciclovir par voie intraveineuse (IV) en urgence pendant 15 à 21 jours (mécanisme : inhibition de l'ADN polymérase virale).", correct: true, fatal: false, explanation: "L'Aciclovir IV (15–21 jours) est le traitement spécifique salvateur urgent, agissant par inhibition de l'ADN polymérase virale." },
+              { text: "Traiter uniquement par corticoïdes IV et antipyrétiques.", correct: false, fatal: true, explanation: "Sans Aciclovir IV, la mortalité et les séquelles neurologiques de l'encéphalite herpétique sont majeures." },
+              { text: "Prescrire de l'Aciclovir par voie orale pendant 5 jours en ambulatoire.", correct: false, fatal: false, explanation: "Traitement obligatoirement hospitalier par voie INTRAVEINEUSE pendant 15 à 21 jours." },
+              { text: "Le mode d'action de l'Aciclovir est le blocage des récepteurs GABAergiques.", correct: false, fatal: false, explanation: "Piège QCM : l'Aciclovir inhibe l'ADN polymérase virale (le renforcement GABAergique concerne les antiépileptiques)." }
             ]
           }
         ],
